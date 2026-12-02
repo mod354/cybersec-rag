@@ -17,5 +17,5 @@ with httpx.Client(timeout=60,trust_env=False) as client:
     else:raise AssertionError(f'Request still active after client close: {active}')
     elapsed=time.perf_counter()-closed
 report={'client_disconnected_after_first_delta':True,'active_requests_after_disconnect':active,'observed_release_seconds':elapsed}
-(root/'reports/performance/stream-cancellation.json').write_text(json.dumps(report,indent=2))
+(root/'reports/iteration-04/stream-cancellation.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report),flush=True)

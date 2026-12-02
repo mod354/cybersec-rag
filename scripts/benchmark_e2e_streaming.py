@@ -1,7 +1,7 @@
 """Measure actual RAG SSE phases, retaining the production generation budget."""
 from pathlib import Path
 import httpx,json,time
-root=Path('/root/autodl-tmp/cybersec-rag');runs=[]
+root=Path(__file__).resolve().parents[1];runs=[]
 with httpx.Client(timeout=180,trust_env=False) as client:
     for i in range(3):
         started=time.perf_counter();phases=[];first=None;characters=0;done=None
@@ -18,7 +18,7 @@ with httpx.Client(timeout=180,trust_env=False) as client:
                 if event['type']=='error':raise RuntimeError(event)
                 if event['type']=='done':done=event
         assert done and not done['refused'],done
-        assert done['max_output_tokens']==1200
+        assert done['max_output_tokens']==4096
         run={'first_text_seconds':first,'total_seconds':time.perf_counter()-started,'characters':characters,
             'phases':phases,'server_metadata':{k:done[k] for k in ['first_token_ms','latency_ms','input_tokens','usage','finish_reason','max_output_tokens']}}
         runs.append(run);print(json.dumps(run,ensure_ascii=False),flush=True)
@@ -28,4 +28,4 @@ with httpx.Client(timeout=180,trust_env=False) as client:
     assert events[-1]['type']=='done' and events[-1]['mode']=='evidence_gate'
 report={'profile':'cuda_graph','runs':runs,'evidence_gate_stream_verified':True,
         'scope':'Three functional RAG requests; variable answer lengths, not a quality benchmark'}
-(root/'reports/performance/streaming-e2e-cloud.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+(root/'reports/iteration-04/streaming-e2e-cloud.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))

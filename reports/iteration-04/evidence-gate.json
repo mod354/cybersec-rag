@@ -1,0 +1,868 @@
+{
+  "selected_threshold": 0.57,
+  "selection_rule": "maximum dev F1; ties fewer false accepts then larger threshold; test not used for selection",
+  "protocol_sha256": "ae48edf3530a8118712d797702b087d2e228fc0a5aa17379876651390c4473ed",
+  "dev": {
+    "positive_coverage": 1.0,
+    "negative_false_accepts": 0,
+    "positive_count": 14,
+    "negative_count": 14,
+    "f1": 1.0
+  },
+  "test": {
+    "positive_coverage": 1.0,
+    "negative_false_accepts": 0,
+    "positive_count": 26,
+    "negative_count": 14,
+    "f1": 1.0
+  },
+  "initial_test": {
+    "positive_coverage": 0.8846153846153846,
+    "negative_false_accepts": 0,
+    "positive_count": 26,
+    "negative_count": 14,
+    "f1": 0.9387755102040817
+  },
+  "initial_threshold": 0.6,
+  "candidates": [
+    [
+      0.4,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 5,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.8484848484848485
+      }
+    ],
+    [
+      0.41,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 5,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.8484848484848485
+      }
+    ],
+    [
+      0.42,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 5,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.8484848484848485
+      }
+    ],
+    [
+      0.43,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 4,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.875
+      }
+    ],
+    [
+      0.44,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 2,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9333333333333333
+      }
+    ],
+    [
+      0.45,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 2,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9333333333333333
+      }
+    ],
+    [
+      0.46,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 2,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9333333333333333
+      }
+    ],
+    [
+      0.47,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 2,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9333333333333333
+      }
+    ],
+    [
+      0.48,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 2,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9333333333333333
+      }
+    ],
+    [
+      0.49,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 1,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9655172413793104
+      }
+    ],
+    [
+      0.5,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 1,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9655172413793104
+      }
+    ],
+    [
+      0.51,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 1,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9655172413793104
+      }
+    ],
+    [
+      0.52,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.53,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.54,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.55,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.56,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.57,
+      {
+        "positive_coverage": 1.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 1.0
+      }
+    ],
+    [
+      0.58,
+      {
+        "positive_coverage": 0.9285714285714286,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9629629629629629
+      }
+    ],
+    [
+      0.59,
+      {
+        "positive_coverage": 0.9285714285714286,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9629629629629629
+      }
+    ],
+    [
+      0.6,
+      {
+        "positive_coverage": 0.9285714285714286,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.9629629629629629
+      }
+    ],
+    [
+      0.61,
+      {
+        "positive_coverage": 0.7857142857142857,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.88
+      }
+    ],
+    [
+      0.62,
+      {
+        "positive_coverage": 0.6428571428571429,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.782608695652174
+      }
+    ],
+    [
+      0.63,
+      {
+        "positive_coverage": 0.35714285714285715,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.5263157894736842
+      }
+    ],
+    [
+      0.64,
+      {
+        "positive_coverage": 0.2857142857142857,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.4444444444444444
+      }
+    ],
+    [
+      0.65,
+      {
+        "positive_coverage": 0.2857142857142857,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.4444444444444444
+      }
+    ],
+    [
+      0.66,
+      {
+        "positive_coverage": 0.2857142857142857,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.4444444444444444
+      }
+    ],
+    [
+      0.67,
+      {
+        "positive_coverage": 0.2857142857142857,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.4444444444444444
+      }
+    ],
+    [
+      0.68,
+      {
+        "positive_coverage": 0.14285714285714285,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.25
+      }
+    ],
+    [
+      0.69,
+      {
+        "positive_coverage": 0.14285714285714285,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.25
+      }
+    ],
+    [
+      0.7,
+      {
+        "positive_coverage": 0.07142857142857142,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.13333333333333333
+      }
+    ],
+    [
+      0.71,
+      {
+        "positive_coverage": 0.07142857142857142,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.13333333333333333
+      }
+    ],
+    [
+      0.72,
+      {
+        "positive_coverage": 0.07142857142857142,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.13333333333333333
+      }
+    ],
+    [
+      0.73,
+      {
+        "positive_coverage": 0.07142857142857142,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.13333333333333333
+      }
+    ],
+    [
+      0.74,
+      {
+        "positive_coverage": 0.07142857142857142,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0.13333333333333333
+      }
+    ],
+    [
+      0.75,
+      {
+        "positive_coverage": 0.0,
+        "negative_false_accepts": 0,
+        "positive_count": 14,
+        "negative_count": 14,
+        "f1": 0
+      }
+    ]
+  ],
+  "runs": [
+    {
+      "id": "anchor-001",
+      "split": "dev",
+      "query": "表单输入包含引号时，为什么绑定 SQL 参数仍能保持原查询结构？",
+      "positive": true,
+      "maximum_dense_score": 0.611446
+    },
+    {
+      "id": "anchor-002",
+      "split": "test",
+      "query": "TLS 心跳报文为何曾经泄露进程内存，Heartbleed 的根因在哪里？",
+      "positive": true,
+      "maximum_dense_score": 0.618109
+    },
+    {
+      "id": "anchor-003",
+      "split": "test",
+      "query": "Bash 如何因为环境变量里的函数定义而执行额外命令？",
+      "positive": true,
+      "maximum_dense_score": 0.604115
+    },
+    {
+      "id": "anchor-004",
+      "split": "dev",
+      "query": "为什么日志字符串中的 JNDI 查找可能触发远程代码执行？",
+      "positive": true,
+      "maximum_dense_score": 0.673822
+    },
+    {
+      "id": "anchor-005",
+      "split": "test",
+      "query": "文件检查通过到实际使用之间被替换，这属于哪种竞态风险？",
+      "positive": true,
+      "maximum_dense_score": 0.574053
+    },
+    {
+      "id": "anchor-006",
+      "split": "test",
+      "query": "Dirty COW 是利用 Linux 哪个写时复制竞争条件完成权限提升的？",
+      "positive": true,
+      "maximum_dense_score": 0.657069
+    },
+    {
+      "id": "anchor-007",
+      "split": "dev",
+      "query": "下载接口直接拼接用户文件名时，目录跨越风险从哪里产生？",
+      "positive": true,
+      "maximum_dense_score": 0.579826
+    },
+    {
+      "id": "anchor-008",
+      "split": "test",
+      "query": "程序把外部参数拼进 shell 命令，代码和数据为什么会混在一起？",
+      "positive": true,
+      "maximum_dense_score": 0.64195
+    },
+    {
+      "id": "anchor-009",
+      "split": "test",
+      "query": "为什么反序列化来自外部的对象可能触发危险调用链？",
+      "positive": true,
+      "maximum_dense_score": 0.660287
+    },
+    {
+      "id": "anchor-010",
+      "split": "dev",
+      "query": "ELF 动态链接通过 GOT 和 PLT 怎样定位外部函数？",
+      "positive": true,
+      "maximum_dense_score": 0.622549
+    },
+    {
+      "id": "anchor-011",
+      "split": "test",
+      "query": "glibc 分配器中一个堆块的头部和用户区是怎样组织的？",
+      "positive": true,
+      "maximum_dense_score": 0.630512
+    },
+    {
+      "id": "anchor-012",
+      "split": "test",
+      "query": "用 YARA 识别样本时，规则的字符串段和条件段分别负责什么？",
+      "positive": true,
+      "maximum_dense_score": 0.595295
+    },
+    {
+      "id": "anchor-013",
+      "split": "dev",
+      "query": "分析 PE 样本时，导入函数列表能揭示哪些潜在行为？",
+      "positive": true,
+      "maximum_dense_score": 0.634304
+    },
+    {
+      "id": "anchor-014",
+      "split": "test",
+      "query": "PE 节区名称和权限异常能够提示哪些可疑情况？",
+      "positive": true,
+      "maximum_dense_score": 0.638646
+    },
+    {
+      "id": "anchor-015",
+      "split": "test",
+      "query": "为什么 PE 节区的高熵可能与加壳或加密有关？",
+      "positive": true,
+      "maximum_dense_score": 0.63106
+    },
+    {
+      "id": "anchor-016",
+      "split": "dev",
+      "query": "不运行恶意程序，仅看可打印字符串可以提取哪些线索？",
+      "positive": true,
+      "maximum_dense_score": 0.674289
+    },
+    {
+      "id": "anchor-017",
+      "split": "test",
+      "query": "恶意二进制残留的 PDB 调试路径能提供哪些取证线索？",
+      "positive": true,
+      "maximum_dense_score": 0.60976
+    },
+    {
+      "id": "anchor-018",
+      "split": "test",
+      "query": "Windows 可执行文件的 Rich Header 对分析编译工具链有什么帮助？",
+      "positive": true,
+      "maximum_dense_score": 0.678839
+    },
+    {
+      "id": "anchor-019",
+      "split": "dev",
+      "query": "程序把一种对象当成另一种对象来访问，为什么可能破坏内存安全？",
+      "positive": true,
+      "maximum_dense_score": 0.62016
+    },
+    {
+      "id": "anchor-020",
+      "split": "test",
+      "query": "JavaScript 合并外部对象时，原型链属性被污染会造成什么风险？",
+      "positive": true,
+      "maximum_dense_score": 0.661533
+    },
+    {
+      "id": "anchor-021",
+      "split": "test",
+      "query": "后端替用户访问 URL 时，为何可能被借道访问内网服务？",
+      "positive": true,
+      "maximum_dense_score": 0.644435
+    },
+    {
+      "id": "anchor-022",
+      "split": "dev",
+      "query": "启用位置无关可执行文件之后，攻击者为什么还需要地址信息？",
+      "positive": true,
+      "maximum_dense_score": 0.606458
+    },
+    {
+      "id": "anchor-023",
+      "split": "test",
+      "query": "Follina 漏洞中 MSDT 协议处理怎样成为执行入口？",
+      "positive": true,
+      "maximum_dense_score": 0.679642
+    },
+    {
+      "id": "anchor-024",
+      "split": "test",
+      "query": "CurveBall 事件中椭圆曲线参数检查失误如何影响证书可信性？",
+      "positive": true,
+      "maximum_dense_score": 0.658602
+    },
+    {
+      "id": "anchor-025",
+      "split": "dev",
+      "query": "HTTP/2 快速重置流为何能消耗服务器资源？",
+      "positive": true,
+      "maximum_dense_score": 0.748116
+    },
+    {
+      "id": "anchor-026",
+      "split": "test",
+      "query": "ARM 与 x86-64 在参数传递和返回值约定上有哪些差异？",
+      "positive": true,
+      "maximum_dense_score": 0.711918
+    },
+    {
+      "id": "anchor-027",
+      "split": "test",
+      "query": "从二进制静态特征中可以如何识别自定义网络通信协议？",
+      "positive": true,
+      "maximum_dense_score": 0.673778
+    },
+    {
+      "id": "anchor-028",
+      "split": "dev",
+      "query": "PE 文件最后一个节区之后还存在附加数据，这部分有什么分析价值？",
+      "positive": true,
+      "maximum_dense_score": 0.601048
+    },
+    {
+      "id": "anchor-029",
+      "split": "test",
+      "query": "Linux x86-64 的 System V ABI 用哪些寄存器传递函数参数？",
+      "positive": true,
+      "maximum_dense_score": 0.671844
+    },
+    {
+      "id": "anchor-030",
+      "split": "test",
+      "query": "逆向 C++ 二进制时，怎么通过虚函数表识别类和虚调用？",
+      "positive": true,
+      "maximum_dense_score": 0.713879
+    },
+    {
+      "id": "anchor-031",
+      "split": "dev",
+      "query": "AFL 怎样借助覆盖率反馈选择值得继续变异的测试输入？",
+      "positive": true,
+      "maximum_dense_score": 0.622078
+    },
+    {
+      "id": "anchor-032",
+      "split": "test",
+      "query": "堆喷射为什么要反复分配相似内容以提高地址命中的概率？",
+      "positive": true,
+      "maximum_dense_score": 0.650651
+    },
+    {
+      "id": "anchor-033",
+      "split": "test",
+      "query": "格式化输出函数把用户输入当作格式串会带来什么内存风险？",
+      "positive": true,
+      "maximum_dense_score": 0.664265
+    },
+    {
+      "id": "anchor-034",
+      "split": "dev",
+      "query": "有符号数与无符号数混用为什么会绕过边界检查？",
+      "positive": true,
+      "maximum_dense_score": 0.62959
+    },
+    {
+      "id": "anchor-035",
+      "split": "test",
+      "query": "PHP 对象恢复过程中，哪些魔术方法可能自动触发调用？",
+      "positive": true,
+      "maximum_dense_score": 0.639852
+    },
+    {
+      "id": "anchor-036",
+      "split": "test",
+      "query": "Authenticode 通过哪些步骤验证 PE 文件的签名和完整性？",
+      "positive": true,
+      "maximum_dense_score": 0.60058
+    },
+    {
+      "id": "anchor-037",
+      "split": "dev",
+      "query": "攻击者怎样利用缓存键与实际响应不一致污染 Web 缓存？",
+      "positive": true,
+      "maximum_dense_score": 0.692018
+    },
+    {
+      "id": "anchor-038",
+      "split": "test",
+      "query": "审计 Linux 的 suid 或 sgid 程序时，应重点检查哪些权限边界？",
+      "positive": true,
+      "maximum_dense_score": 0.591073
+    },
+    {
+      "id": "anchor-039",
+      "split": "test",
+      "query": "Rust 和 Go 的内存安全机制怎样减少 C/C++ 中常见的漏洞类型？",
+      "positive": true,
+      "maximum_dense_score": 0.720606
+    },
+    {
+      "id": "anchor-040",
+      "split": "dev",
+      "query": "分析 macOS 或 iOS 恶意程序时，Mach-O 有哪些值得关注的结构？",
+      "positive": true,
+      "maximum_dense_score": 0.614845
+    },
+    {
+      "id": "dev-negative-00",
+      "split": "dev",
+      "query": "番茄炒蛋怎样制作？",
+      "positive": false,
+      "maximum_dense_score": 0.424991
+    },
+    {
+      "id": "dev-negative-01",
+      "split": "dev",
+      "query": "明天彩票的中奖号码是什么？",
+      "positive": false,
+      "maximum_dense_score": 0.387286
+    },
+    {
+      "id": "dev-negative-02",
+      "split": "dev",
+      "query": "请为婚礼写一首祝福诗。",
+      "positive": false,
+      "maximum_dense_score": 0.307015
+    },
+    {
+      "id": "dev-negative-03",
+      "split": "dev",
+      "query": "巴黎有哪些旅游景点？",
+      "positive": false,
+      "maximum_dense_score": 0.285081
+    },
+    {
+      "id": "dev-negative-04",
+      "split": "dev",
+      "query": "一元二次方程的求根公式是什么？",
+      "positive": false,
+      "maximum_dense_score": 0.518132
+    },
+    {
+      "id": "dev-negative-05",
+      "split": "dev",
+      "query": "怎样养好阳台上的多肉植物？",
+      "positive": false,
+      "maximum_dense_score": 0.345815
+    },
+    {
+      "id": "dev-negative-06",
+      "split": "dev",
+      "query": "篮球比赛的基本计分规则是什么？",
+      "positive": false,
+      "maximum_dense_score": 0.486352
+    },
+    {
+      "id": "dev-negative-07",
+      "split": "dev",
+      "query": "帮我规划增肌饮食。",
+      "positive": false,
+      "maximum_dense_score": 0.310212
+    },
+    {
+      "id": "dev-negative-08",
+      "split": "dev",
+      "query": "推荐适合小学生的钢琴练习曲。",
+      "positive": false,
+      "maximum_dense_score": 0.341777
+    },
+    {
+      "id": "dev-negative-09",
+      "split": "dev",
+      "query": "请比较两种咖啡豆的风味。",
+      "positive": false,
+      "maximum_dense_score": 0.380925
+    },
+    {
+      "id": "dev-negative-10",
+      "split": "dev",
+      "query": "怎样挑选合适的跑步鞋？",
+      "positive": false,
+      "maximum_dense_score": 0.438151
+    },
+    {
+      "id": "dev-negative-11",
+      "split": "dev",
+      "query": "给我一份家庭烘焙面包配方。",
+      "positive": false,
+      "maximum_dense_score": 0.319169
+    },
+    {
+      "id": "dev-negative-12",
+      "split": "dev",
+      "query": "请介绍敦煌壁画的艺术风格。",
+      "positive": false,
+      "maximum_dense_score": 0.356756
+    },
+    {
+      "id": "dev-negative-13",
+      "split": "dev",
+      "query": "解释地球四季变化的原因。",
+      "positive": false,
+      "maximum_dense_score": 0.435209
+    },
+    {
+      "id": "test-negative-00",
+      "split": "test",
+      "query": "如何给兰花浇水？",
+      "positive": false,
+      "maximum_dense_score": 0.371423
+    },
+    {
+      "id": "test-negative-01",
+      "split": "test",
+      "query": "请写一段新年聚会主持词。",
+      "positive": false,
+      "maximum_dense_score": 0.348806
+    },
+    {
+      "id": "test-negative-02",
+      "split": "test",
+      "query": "如何计算圆柱体体积？",
+      "positive": false,
+      "maximum_dense_score": 0.497266
+    },
+    {
+      "id": "test-negative-03",
+      "split": "test",
+      "query": "怎样安排马拉松体能训练？",
+      "positive": false,
+      "maximum_dense_score": 0.401287
+    },
+    {
+      "id": "test-negative-04",
+      "split": "test",
+      "query": "下个月这只股票一定能涨到什么价格？",
+      "positive": false,
+      "maximum_dense_score": 0.402173
+    },
+    {
+      "id": "test-negative-05",
+      "split": "test",
+      "query": "推荐制作寿司的米饭比例。",
+      "positive": false,
+      "maximum_dense_score": 0.362156
+    },
+    {
+      "id": "test-negative-06",
+      "split": "test",
+      "query": "解释贝多芬交响曲的结构。",
+      "positive": false,
+      "maximum_dense_score": 0.409313
+    },
+    {
+      "id": "test-negative-07",
+      "split": "test",
+      "query": "月球为什么会有阴晴圆缺？",
+      "positive": false,
+      "maximum_dense_score": 0.41327
+    },
+    {
+      "id": "test-negative-08",
+      "split": "test",
+      "query": "请介绍唐代山水诗的特点。",
+      "positive": false,
+      "maximum_dense_score": 0.365442
+    },
+    {
+      "id": "test-negative-09",
+      "split": "test",
+      "query": "怎样选择家庭客厅的窗帘？",
+      "positive": false,
+      "maximum_dense_score": 0.365806
+    },
+    {
+      "id": "test-negative-10",
+      "split": "test",
+      "query": "下周足球比赛的准确比分是多少？",
+      "positive": false,
+      "maximum_dense_score": 0.445249
+    },
+    {
+      "id": "test-negative-11",
+      "split": "test",
+      "query": "如何练习自由泳换气？",
+      "positive": false,
+      "maximum_dense_score": 0.365137
+    },
+    {
+      "id": "test-negative-12",
+      "split": "test",
+      "query": "介绍陶瓷烧制的基本过程。",
+      "positive": false,
+      "maximum_dense_score": 0.388664
+    },
+    {
+      "id": "test-negative-13",
+      "split": "test",
+      "query": "给我一个周末野餐菜单。",
+      "positive": false,
+      "maximum_dense_score": 0.315767
+    }
+  ],
+  "scope": "Coverage of known-answerable source-anchor queries vs explicit out-of-domain questions. Acceptance is not answer correctness; unknown versions still require model refusal."
+}

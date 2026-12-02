@@ -1,0 +1,17 @@
+{
+  "runs": [
+    {
+      "module": "scripts.smoke_functional",
+      "exit_code": 0
+    },
+    {
+      "module": "scripts.verify_stream_cancel",
+      "exit_code": 0
+    },
+    {
+      "module": "scripts.benchmark_e2e_streaming",
+      "exit_code": 0
+    }
+  ],
+  "success": true
+}

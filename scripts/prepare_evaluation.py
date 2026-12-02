@@ -56,7 +56,7 @@ def prepare():
             'annotation':'independently rewritten question; one source-document relevance anchor'})
     out=ROOT/'evaluation';out.mkdir(exist_ok=True)
     payload=''.join(json.dumps(c,ensure_ascii=False)+'\n' for c in cases)
-    (out/'retrieval-anchors.jsonl').write_text(payload,encoding='utf-8')
+    (out/'retrieval-anchors.jsonl').write_text(payload,encoding='utf-8',newline='\n')
     manifest={'cases':len(cases),'dev':sum(c['split']=='dev' for c in cases),'test':sum(c['split']=='test' for c in cases),
         'sha256':hashlib.sha256(payload.encode()).hexdigest(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
         'scope':'Known-positive source-document retrieval; not exhaustive relevance annotation or QA accuracy',

@@ -13,7 +13,8 @@
     "cudagraph_mode": "FULL_DECODE_ONLY",
     "cudagraph_capture_sizes": [
       1
-    ]
+    ],
+    "max_output_tokens": 4096
   },
   "embedding": {
     "id": "BAAI/bge-small-zh-v1.5",
@@ -42,12 +43,13 @@
     "top_k": 5,
     "candidates_per_route": 24,
     "rrf_constant": 60,
-    "minimum_dense_score": 0.6,
+    "minimum_dense_score": 0.57,
     "bm25": {
       "k1": 1.2,
       "b": 0.75,
       "tokenizer": "CJK characters+bigrams and technical identifiers"
-    }
+    },
+    "threshold_selection": "14 positive + 14 out-of-domain dev queries; frozen held-out test"
   },
   "domain_adapter": {
     "method": "ms-swift BF16 LoRA",

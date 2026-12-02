@@ -128,7 +128,7 @@ async def answer_events(request: ChatRequest):
     yield {'type':'status','stage':'waiting'}
     async with gate:
         async with httpx.AsyncClient(timeout=float(os.getenv('LLM_TIMEOUT', '120')), trust_env=False) as client:
-            output_tokens = int(os.getenv('LLM_MAX_OUTPUT_TOKENS', '1200'))
+            output_tokens = int(os.getenv('LLM_MAX_OUTPUT_TOKENS', '4096'))
             context_tokens = int(os.getenv('LLM_CONTEXT_TOKENS', '8192'))
             while True:
                 token_response = await client.post(endpoint().removesuffix('/v1') + '/tokenize',

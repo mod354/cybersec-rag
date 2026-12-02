@@ -1,0 +1,25 @@
+{
+  "report_assets_verified": true,
+  "standalone_submission_candidates": 5,
+  "naming_verified": true,
+  "matched_generation_parameters": true,
+  "profiles": {
+    "llm_only": {
+      "cases": 8,
+      "output_limit_count": 0
+    },
+    "baseline": {
+      "cases": 8,
+      "output_limit_count": 0
+    },
+    "final": {
+      "cases": 8,
+      "output_limit_count": 0
+    },
+    "lora": {
+      "cases": 8,
+      "output_limit_count": 0
+    }
+  },
+  "scope": "Document, artifact and generation-completion audit; not a human answer-quality score"
+}

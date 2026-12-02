@@ -4,7 +4,7 @@ from app.retrieval import ROOT,Retriever,read_jsonl
 def evaluate(modes,split):
     retriever=Retriever(ROOT/'data/index-bge')
     dataset=ROOT/'evaluation/retrieval-anchors.jsonl';cases=[c for c in read_jsonl(dataset) if c['split']==split]
-    result={'split':split,'dataset_sha256':hashlib.sha256(dataset.read_bytes()).hexdigest(),'cases':len(cases),'modes':{}}
+    result={'split':split,'dataset_sha256':hashlib.sha256(dataset.read_bytes()).hexdigest(),'canonical_lf_sha256':hashlib.sha256(dataset.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),'cases':len(cases),'modes':{}}
     for mode in modes:
         runs=[]
         for case in cases:

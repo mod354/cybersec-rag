@@ -1,0 +1,7 @@
+{
+  "canonical_lf_sha256": "6ce0af9939b3115ceb8479366a9469276e20a9d9d4b8426c0e380734c3a5f7e6",
+  "working_file_sha256": "1e9887dbd5d19f9f54d1d0b6b40e45b552e9186a8dddbf45d989ef2c75b0c5b5",
+  "original_evaluation_dataset_sha256": "1e9887dbd5d19f9f54d1d0b6b40e45b552e9186a8dddbf45d989ef2c75b0c5b5",
+  "questions_and_labels_unchanged": true,
+  "semantics": "Canonical UTF-8 LF hash identifies the frozen JSONL content across Windows and Linux. Original byte-level execution hashes remain in stage-02 measurements."
+}

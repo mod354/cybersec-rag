@@ -46,5 +46,6 @@
     "ebbe4d1facb839fb258d",
     "f02340c826aada68cd66",
     "fedfeea0879b2df54487"
-  ]
+  ],
+  "sha256_semantics": "UTF-8 JSONL with LF line endings; questions and labels unchanged"
 }

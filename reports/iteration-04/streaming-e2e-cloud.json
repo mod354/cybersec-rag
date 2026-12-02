@@ -1,0 +1,124 @@
+{
+  "profile": "cuda_graph",
+  "runs": [
+    {
+      "first_text_seconds": 0.5975763101596385,
+      "total_seconds": 17.69892713217996,
+      "characters": 1793,
+      "phases": [
+        {
+          "type": "status",
+          "stage": "retrieving",
+          "seconds": 0.005468087969347835
+        },
+        {
+          "type": "sources",
+          "stage": null,
+          "seconds": 0.34797883313149214
+        },
+        {
+          "type": "status",
+          "stage": "waiting",
+          "seconds": 0.34813601011410356
+        },
+        {
+          "type": "status",
+          "stage": "generating",
+          "seconds": 0.4105976331047714
+        }
+      ],
+      "server_metadata": {
+        "first_token_ms": 594,
+        "latency_ms": 17695,
+        "input_tokens": 1535,
+        "usage": {
+          "prompt_tokens": 1535,
+          "total_tokens": 2466,
+          "completion_tokens": 931
+        },
+        "finish_reason": "stop",
+        "max_output_tokens": 4096
+      }
+    },
+    {
+      "first_text_seconds": 0.4837002749554813,
+      "total_seconds": 13.29432305879891,
+      "characters": 1355,
+      "phases": [
+        {
+          "type": "status",
+          "stage": "retrieving",
+          "seconds": 0.0026348098181188107
+        },
+        {
+          "type": "sources",
+          "stage": null,
+          "seconds": 0.23427635291591287
+        },
+        {
+          "type": "status",
+          "stage": "waiting",
+          "seconds": 0.23448863183148205
+        },
+        {
+          "type": "status",
+          "stage": "generating",
+          "seconds": 0.29238226381130517
+        }
+      ],
+      "server_metadata": {
+        "first_token_ms": 481,
+        "latency_ms": 13291,
+        "input_tokens": 1535,
+        "usage": {
+          "prompt_tokens": 1535,
+          "total_tokens": 2234,
+          "completion_tokens": 699
+        },
+        "finish_reason": "stop",
+        "max_output_tokens": 4096
+      }
+    },
+    {
+      "first_text_seconds": 0.4885621811263263,
+      "total_seconds": 10.090033819200471,
+      "characters": 1022,
+      "phases": [
+        {
+          "type": "status",
+          "stage": "retrieving",
+          "seconds": 0.003821430029347539
+        },
+        {
+          "type": "sources",
+          "stage": null,
+          "seconds": 0.2402827451005578
+        },
+        {
+          "type": "status",
+          "stage": "waiting",
+          "seconds": 0.2405087510123849
+        },
+        {
+          "type": "status",
+          "stage": "generating",
+          "seconds": 0.2974207322113216
+        }
+      ],
+      "server_metadata": {
+        "first_token_ms": 485,
+        "latency_ms": 10086,
+        "input_tokens": 1535,
+        "usage": {
+          "prompt_tokens": 1535,
+          "total_tokens": 2059,
+          "completion_tokens": 524
+        },
+        "finish_reason": "stop",
+        "max_output_tokens": 4096
+      }
+    }
+  ],
+  "evidence_gate_stream_verified": true,
+  "scope": "Three functional RAG requests; variable answer lengths, not a quality benchmark"
+}

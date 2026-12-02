@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /root/autodl-tmp/cybersec-rag
+cd "$(dirname "$0")/.."
 envdir=/root/autodl-tmp/envs/cybersec-api
 export UV_HTTP_TIMEOUT=60 UV_HTTP_RETRIES=2 UV_CONCURRENT_DOWNLOADS=4 UV_LINK_MODE=copy
 export UV_CACHE_DIR=/root/.cache/uv-cybersec-api

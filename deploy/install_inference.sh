@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /root/autodl-tmp/cybersec-rag
+cd "$(dirname "$0")/.."
 export UV_NO_CACHE=1 UV_LINK_MODE=copy UV_HTTP_TIMEOUT=30 UV_HTTP_RETRIES=1
 envdir=/root/autodl-tmp/envs/cybersec-infer
 "$envdir/bin/uv" pip install -v --python "$envdir/bin/python" --index-url https://mirrors.aliyun.com/pypi/simple 'vllm==0.17.1'

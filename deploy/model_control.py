@@ -5,13 +5,13 @@ import httpx
 HERE=Path(__file__).resolve().parent
 ROOT=Path(os.environ.get('CYBERSEC_PROJECT_ROOT',str(HERE if (HERE/'app').is_dir() else HERE.parent)))
 MODEL=os.environ.get('BASE_MODEL_PATH',str(ROOT.parent/'models/Qwen3.5-9B'))
-MERGED=os.environ.get('MERGED_MODEL_PATH','/root/cybersec-models/Qwen3.5-9B-domain-lora-bf16')
+MERGED=os.environ.get('MERGED_MODEL_PATH',str(ROOT.parent/'models/Qwen3.5-9B-domain-lora-bf16'))
 INFER=os.environ.get('VLLM_EXECUTABLE',str(ROOT.parent/'envs/cybersec-infer/bin/vllm'))
 
-def ready(expected=None):
+def ready(expected=None,context=None):
     try:
         response=httpx.get('http://127.0.0.1:8000/v1/models',timeout=2,trust_env=False)
-        return response.status_code==200 and (expected is None or any(r['id']==expected for r in response.json()['data']))
+        return response.status_code==200 and any((expected is None or r['id']==expected) and (context is None or r.get('max_model_len',0)>=context) for r in response.json()['data'])
     except httpx.HTTPError:return False
 
 def stop_model():
@@ -53,7 +53,7 @@ def launch_model(length=8192,adapter=None,model_path=None,served_name=None):
     with (out/f'{label}.log').open('ab') as log:
         process=subprocess.Popen(command,cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
     for _ in range(300):
-        if ready(served_name):return process.pid
+        if ready(served_name,length):return process.pid
         if process.poll() is not None:raise RuntimeError(f'Model exited {process.returncode}, see {label}.log')
         time.sleep(1)
     raise RuntimeError('Model startup timed out')

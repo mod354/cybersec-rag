@@ -1,0 +1,13 @@
+{
+  "adapter_model_sha256": "fd457b5e0038e060e6da9ee2c675634dcc86bde3cb44c425ab2d963df19b0a3a",
+  "adapter_config_sha256": "cf689df4e5ddae31bb5fb8aac1e5660a3567aceded117703f90dc6ba833888bb",
+  "checkpoint": "checkpoint-192",
+  "local_backup_verified": true,
+  "base_unchanged": true,
+  "base_precision": "bfloat16",
+  "training_compute": "bf16 mixed precision",
+  "adapter_storage_dtypes": [
+    "F32"
+  ],
+  "remote_sha256_matches_local": true
+}

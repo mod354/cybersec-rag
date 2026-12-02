@@ -3,7 +3,7 @@ from pathlib import Path
 import httpx
 
 parser=argparse.ArgumentParser();parser.add_argument('--profile',required=True);args=parser.parse_args()
-root=Path('/root/autodl-tmp/cybersec-rag');out=root/'reports/performance';out.mkdir(parents=True,exist_ok=True)
+root=Path(__file__).resolve().parents[1];out=root/'reports/performance';out.mkdir(parents=True,exist_ok=True)
 saved=json.loads((root/'reports/week1/cloud-smoke.json').read_text())
 context='\n\n'.join(f"[{i+1}] {s['title']}\n{s['text']}" for i,s in enumerate(saved['response']['sources']))
 payload=dict(model='Qwen/Qwen3.5-9B',messages=[{'role':'system','content':'你是中文网络安全助手。根据资料详细解释问题。'},

@@ -1,0 +1,12 @@
+{
+  "max_output_tokens": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "profiles": [
+    "llm_only",
+    "baseline",
+    "final",
+    "lora"
+  ],
+  "success": true
+}

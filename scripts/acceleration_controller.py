@@ -3,7 +3,7 @@ from pathlib import Path
 import json,os,signal,subprocess,time,traceback
 import httpx
 
-root=Path('/root/autodl-tmp/cybersec-rag')
+root=Path(__file__).resolve().parents[1]
 out=root/'reports/performance';out.mkdir(parents=True,exist_ok=True)
 flag=root/'reports/deployment/maintenance.flag'
 infer='/root/autodl-tmp/envs/cybersec-infer/bin/vllm'
