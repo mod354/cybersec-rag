@@ -1,0 +1,37 @@
+{
+  "generator": {
+    "id": "Qwen/Qwen3.5-9B",
+    "precision": "bfloat16",
+    "quantization": null,
+    "max_model_len": 8192,
+    "max_num_seqs": 1,
+    "vllm": "0.17.1",
+    "torch": "2.10.0+cu128",
+    "device": "RTX 4090 24GB",
+    "inference_profile": "cuda_graph",
+    "compilation_mode": 0,
+    "cudagraph_mode": "FULL_DECODE_ONLY",
+    "cudagraph_capture_sizes": [
+      1
+    ]
+  },
+  "embedding": {
+    "id": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "pooling": "CLS + L2 normalization",
+    "query_device": "CPU",
+    "dimensions": 512
+  },
+  "reranker": {
+    "id": "BAAI/bge-reranker-base",
+    "state": "selected for second iteration; not loaded"
+  },
+  "services": {
+    "model": 8000,
+    "encoder": 8001,
+    "api": 8080,
+    "bind": "127.0.0.1",
+    "location": "AutoDL"
+  }
+}

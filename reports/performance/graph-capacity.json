@@ -1,0 +1,16 @@
+{
+  "profile": "cuda_graph",
+  "usage": {
+    "prompt_tokens": 6950,
+    "total_tokens": 8150,
+    "completion_tokens": 1200
+  },
+  "elapsed_seconds": 22.823643646901473,
+  "peak_device_mib": 22530,
+  "completed": true,
+  "requests_active_after_test": [
+    0.0,
+    0.0
+  ],
+  "scope": "One synthetic capacity regression near 8192 tokens; not a long-context quality evaluation"
+}

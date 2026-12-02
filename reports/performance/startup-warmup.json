@@ -1,0 +1,11 @@
+{
+  "warmup_seconds": 0.977670572930947,
+  "startup_to_warm_seconds": 1.003379981033504,
+  "usage": {
+    "prompt_tokens": 300,
+    "total_tokens": 332,
+    "completion_tokens": 32,
+    "prompt_tokens_details": null
+  },
+  "production_output_budget_unchanged": true
+}

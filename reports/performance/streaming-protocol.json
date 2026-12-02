@@ -1,0 +1,6 @@
+{
+  "fragmented_utf8_and_sse": true,
+  "invalid_reference_draft_replaced": true,
+  "refused_answer_excluded_from_history": true,
+  "scope": "Browser protocol fixtures only; no model-quality or latency claims"
+}

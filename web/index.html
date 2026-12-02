@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知安 · 网络安全问答</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<aside class="rail" aria-label="导航">
+ <a class="rail-brand" href="/" aria-label="知安首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 5v9c0 6-11 12-11 12S5 23 5 17V8Z"/><path d="m11 16 4 4 7-8"/></svg></a>
+ <button id="new-chat" class="rail-button" aria-label="新建对话" title="新建对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button id="rail-sources" class="rail-button" aria-label="查看引用来源" title="引用来源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg></button>
+ <a class="rail-button rail-bottom" href="https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh" target="_blank" rel="noopener noreferrer" aria-label="查看知识来源" title="知识来源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5 10 14"/></svg></a>
+</aside>
+<div class="workspace">
+ <header class="topbar"><a href="/" class="wordmark">知安<span>网络安全问答</span></a><div class="header-actions"><span id="connection" role="status">正在连接…</span><button id="toggle-sources" class="sources-toggle" aria-controls="sources" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h8l4 4v10H4Z"/><path d="M12 3v5h4M7 11h6"/></svg>引用来源 <span id="source-count">0</span></button></div></header>
+ <main id="main">
+  <div class="conversation" id="conversation">
+   <div id="welcome"><div class="welcome-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m20 5 12 6v10c0 7-12 14-12 14S8 28 8 21V11Z"/><path d="m14 20 4 4 8-9"/></svg></div><h1>今天，想了解什么安全问题？</h1><p>从技术原理到防护实践，带着依据回答。</p></div>
+   <div id="messages" aria-live="polite" aria-busy="false"></div>
+   <div class="composer-area">
+    <form id="chat-form"><label class="sr-only" for="question">输入网络安全问题</label><textarea id="question" rows="2" maxlength="2000" placeholder="向知安提问…" required></textarea><div class="composer-toolbar"><div class="input-info"><span id="input-message" role="status"></span><span id="input-count">0 / 2000</span></div><div class="composer-actions"><button id="stop" type="button" hidden>停止生成</button><button id="send" type="submit" aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></div></form>
+    <div class="suggestions" id="suggestions"><button data-question="预编译语句为什么可以防止 SQL 注入？">SQL 注入防护<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button><button data-question="如何识别钓鱼邮件并进行防护？">识别钓鱼邮件<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button><button data-question="零信任架构的核心原则是什么？">理解零信任<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button></div>
+    <p class="footnote">重要结论请核验引用来源。<span>Enter 发送 · Shift+Enter 换行</span></p>
+   </div>
+  </div>
+ </main>
+</div>
+<aside id="sources" class="source-drawer" aria-label="引用来源" hidden><div class="drawer-heading"><div><h2>引用来源</h2><span id="evidence-label">等待提问</span></div><button id="close-sources" class="icon-button" aria-label="关闭引用来源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="evidence-intro">查看回答依据，回到原文核验。</p><div id="source-list"><div class="empty-evidence"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 5h14l6 6v24H10Z"/><path d="M24 5v7h6M15 19h10M15 25h7"/></svg><h3>原文会出现在这里</h3><p>提问后，点击回答中的引用编号，即可查阅对应资料。</p></div></div></aside>
+<script src="/static/app.js?v=clean-answer" defer></script></body></html>
