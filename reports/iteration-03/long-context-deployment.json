@@ -1,0 +1,8 @@
+{
+  "requested_context": 34816,
+  "dtype": "bfloat16",
+  "pid": 18143,
+  "active_context": 34816,
+  "benchmark_completed": true,
+  "service_ready": true
+}

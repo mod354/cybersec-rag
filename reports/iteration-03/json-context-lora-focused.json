@@ -1,0 +1,107 @@
+{
+  "profile": "lora-focused",
+  "model": "cybersec-adapter",
+  "focused": true,
+  "runs": [
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.05,
+      "original_input_tokens": 4096,
+      "input_tokens": 671,
+      "expected": "CONTROL_4096_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_5。\n[…片段省略…] [1]",
+      "success": true,
+      "seconds": 0.6265019529964775,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.5,
+      "original_input_tokens": 4096,
+      "input_tokens": 672,
+      "expected": "CONTROL_4096_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_50。 [1]",
+      "success": true,
+      "seconds": 0.5429574041627347,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.95,
+      "original_input_tokens": 4096,
+      "input_tokens": 672,
+      "expected": "CONTROL_4096_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_95。 [1]",
+      "success": true,
+      "seconds": 0.5428091259673238,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.05,
+      "original_input_tokens": 16384,
+      "input_tokens": 672,
+      "expected": "CONTROL_16384_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_5。 [1]",
+      "success": true,
+      "seconds": 0.5402501500211656,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.5,
+      "original_input_tokens": 16384,
+      "input_tokens": 673,
+      "expected": "CONTROL_16384_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_50。 [1]",
+      "success": true,
+      "seconds": 0.5583370078820735,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.95,
+      "original_input_tokens": 16384,
+      "input_tokens": 673,
+      "expected": "CONTROL_16384_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_95。 [1]",
+      "success": true,
+      "seconds": 0.5613160741049796,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.05,
+      "original_input_tokens": 33792,
+      "input_tokens": 672,
+      "expected": "CONTROL_33792_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_5。 [1]",
+      "success": true,
+      "seconds": 0.5419189878739417,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.5,
+      "original_input_tokens": 33792,
+      "input_tokens": 673,
+      "expected": "CONTROL_33792_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_50。 [1]",
+      "success": true,
+      "seconds": 0.563309018034488,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.95,
+      "original_input_tokens": 33792,
+      "input_tokens": 673,
+      "expected": "CONTROL_33792_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_95。 [1]",
+      "success": true,
+      "seconds": 0.5617103329859674,
+      "finish_reason": "stop"
+    }
+  ],
+  "scope": "Synthetic controlled audit-code extraction using the same production system prompt and JSON schema; full vs focused evidence changes only the supplied passage."
+}

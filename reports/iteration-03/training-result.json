@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "dtype": "bfloat16",
+  "method": "ms-swift LoRA",
+  "rank": 8,
+  "sft_manifest": {
+    "train": {
+      "count": 768,
+      "sha256": "b82b344cbea60d5e06ba176cf97383ea013966b8eafad559137d2b1232f5fde6",
+      "kinds": {
+        "distractor": 121,
+        "grounded": 404,
+        "injection_resistance": 162,
+        "insufficient_evidence": 81
+      }
+    },
+    "validation": {
+      "count": 64,
+      "sha256": "6d5eb58303d44edd484c10ce4ac9661d8b41af96e864fa2d71db747ab52431e2",
+      "kinds": {
+        "distractor": 10,
+        "grounded": 33,
+        "injection_resistance": 14,
+        "insufficient_evidence": 7
+      }
+    },
+    "excluded_evaluation_documents": 40
+  },
+  "restored_context": 34816,
+  "training_exit_code": 0,
+  "training_seconds": 679.1019279956818,
+  "training_success": true,
+  "adapter": "/root/autodl-tmp/cybersec-rag/output/domain-lora/v0-20261203-020926/checkpoint-192",
+  "global_step": 192,
+  "best_metric": 0.00045444,
+  "adapter_serving_error": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/cybersec-rag/run_domain_training.py\", line 58, in <module>\n    try:result['model_pid']=launch_model(length,adapter);result['adapter_serving']=True\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/cybersec-rag/model_control.py\", line 50, in launch_model\n    if process.poll() is not None:raise RuntimeError(f'Model exited {process.returncode}, see {label}.log')\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Model exited 1, see model-34816-adapter.log\n",
+  "model_pid": 23438,
+  "peak_device_mib": 22846,
+  "service_ready": true
+}

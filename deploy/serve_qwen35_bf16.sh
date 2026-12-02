@@ -19,12 +19,12 @@ python deploy/warmup_model.py --flag "$warmup_flag" --report "$log_dir/warmup.js
 warmup_pid=$!
 trap 'kill "$monitor_pid" "$warmup_pid" 2>/dev/null || true' EXIT
 args=(serve "${MODEL_PATH:-Qwen/Qwen3.5-9B}"
-  --served-model-name Qwen/Qwen3.5-9B
+  --served-model-name "${LLM_MODEL:-Qwen/Qwen3.5-9B}"
   --revision "${MODEL_REVISION:-main}"
   --host 127.0.0.1 --port 8000
   --dtype bfloat16
   --language-model-only
-  --max-model-len 8192
+  --max-model-len "${LLM_CONTEXT_TOKENS:-34816}"
   --max-num-seqs 1
   --max-num-batched-tokens 2048
   --enable-chunked-prefill

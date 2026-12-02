@@ -3,7 +3,7 @@
     "id": "Qwen/Qwen3.5-9B",
     "precision": "bfloat16",
     "quantization": null,
-    "max_model_len": 8192,
+    "max_model_len": 34816,
     "max_num_seqs": 1,
     "vllm": "0.17.1",
     "torch": "2.10.0+cu128",
@@ -48,5 +48,25 @@
       "b": 0.75,
       "tokenizer": "CJK characters+bigrams and technical identifiers"
     }
+  },
+  "domain_adapter": {
+    "method": "ms-swift BF16 LoRA",
+    "framework": "4.6.1",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "train_rows": 768,
+    "validation_rows": 64,
+    "optimizer_steps": 192,
+    "target": "language model all-linear; vision and aligner frozen",
+    "serving": "independent BF16 merged export; original weights preserved",
+    "default_enabled": false
+  },
+  "context_processing": {
+    "strategy": "query-focused windows for long sources",
+    "maximum_source_chars": 1800,
+    "window_chars": 420,
+    "source_numbering": "preserved",
+    "original_source_drawer": "complete retrieved passage"
   }
 }

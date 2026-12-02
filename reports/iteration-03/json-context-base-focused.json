@@ -1,0 +1,107 @@
+{
+  "profile": "base-focused",
+  "model": "Qwen/Qwen3.5-9B",
+  "focused": true,
+  "runs": [
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.05,
+      "original_input_tokens": 4096,
+      "input_tokens": 671,
+      "expected": "CONTROL_4096_5",
+      "answer": "CONTROL_4096_5 [1]",
+      "success": true,
+      "seconds": 0.3177932440303266,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.5,
+      "original_input_tokens": 4096,
+      "input_tokens": 672,
+      "expected": "CONTROL_4096_50",
+      "answer": "CONTROL_4096_50 [1]",
+      "success": true,
+      "seconds": 0.32764910301193595,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.95,
+      "original_input_tokens": 4096,
+      "input_tokens": 672,
+      "expected": "CONTROL_4096_95",
+      "answer": "CONTROL_4096_95 [1]",
+      "success": true,
+      "seconds": 0.3287318148650229,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.05,
+      "original_input_tokens": 16384,
+      "input_tokens": 672,
+      "expected": "CONTROL_16384_5",
+      "answer": "CONTROL_16384_5 [1]",
+      "success": true,
+      "seconds": 0.329923426033929,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.5,
+      "original_input_tokens": 16384,
+      "input_tokens": 673,
+      "expected": "CONTROL_16384_50",
+      "answer": "CONTROL_16384_50 [1]",
+      "success": true,
+      "seconds": 0.3460349030792713,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.95,
+      "original_input_tokens": 16384,
+      "input_tokens": 673,
+      "expected": "CONTROL_16384_95",
+      "answer": "CONTROL_16384_95 [1]",
+      "success": true,
+      "seconds": 0.3448071440216154,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.05,
+      "original_input_tokens": 33792,
+      "input_tokens": 672,
+      "expected": "CONTROL_33792_5",
+      "answer": "CONTROL_33792_5 [1]",
+      "success": true,
+      "seconds": 0.327896841801703,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.5,
+      "original_input_tokens": 33792,
+      "input_tokens": 673,
+      "expected": "CONTROL_33792_50",
+      "answer": "CONTROL_33792_50 [1]",
+      "success": true,
+      "seconds": 0.3512645640876144,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.95,
+      "original_input_tokens": 33792,
+      "input_tokens": 673,
+      "expected": "CONTROL_33792_95",
+      "answer": "CONTROL_33792_95 [1]",
+      "success": true,
+      "seconds": 0.3465235650073737,
+      "finish_reason": "stop"
+    }
+  ],
+  "scope": "Synthetic controlled audit-code extraction using the same production system prompt and JSON schema; full vs focused evidence changes only the supplied passage."
+}

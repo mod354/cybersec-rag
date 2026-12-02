@@ -1,0 +1,8 @@
+ms-swift==4.6.1
+transformers==5.3.0
+peft==0.20.0
+qwen-vl-utils==0.0.14
+decord==0.6.0
+flash-linear-attention==0.6.0
+fla-core==0.6.0
+huggingface-hub==1.33.0

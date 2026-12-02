@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.retrieval import ROOT, Retriever
+from app.context import focus_text
 from app.prompting import SYSTEM_PROMPT, evidence_message, citation_ids
 
 load_dotenv(ROOT / '.env')
@@ -111,7 +112,7 @@ async def answer_events(request: ChatRequest):
         return
     sources, context, budget = [], [], int(os.getenv('CONTEXT_CHARS', '14000'))
     for h in hits:
-        item = f"[{len(sources)+1}] {h['title']}\n{h['text']}"
+        item = f"[{len(sources)+1}] {h['title']}\n{focus_text(request.question,h['text'])}"
         if len(item) > budget:
             break
         budget -= len(item)

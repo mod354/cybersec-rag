@@ -1,0 +1,107 @@
+{
+  "profile": "lora-full",
+  "model": "cybersec-adapter",
+  "focused": false,
+  "runs": [
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.05,
+      "original_input_tokens": 4096,
+      "input_tokens": 4096,
+      "expected": "CONTROL_4096_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_5。 [1]",
+      "success": true,
+      "seconds": 11.425263040931895,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.5,
+      "original_input_tokens": 4096,
+      "input_tokens": 4096,
+      "expected": "CONTROL_4096_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_50。 [1]",
+      "success": true,
+      "seconds": 0.8785474540200084,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 4096,
+      "needle_position": 0.95,
+      "original_input_tokens": 4096,
+      "input_tokens": 4096,
+      "expected": "CONTROL_4096_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_4096_95。 [1]",
+      "success": true,
+      "seconds": 0.8770321111660451,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.05,
+      "original_input_tokens": 16384,
+      "input_tokens": 16384,
+      "expected": "CONTROL_16384_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_5。 [1]",
+      "success": true,
+      "seconds": 2.209060159046203,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.5,
+      "original_input_tokens": 16384,
+      "input_tokens": 16384,
+      "expected": "CONTROL_16384_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_50。 [1]",
+      "success": true,
+      "seconds": 2.229131954954937,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 16384,
+      "needle_position": 0.95,
+      "original_input_tokens": 16384,
+      "input_tokens": 16384,
+      "expected": "CONTROL_16384_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_16384_95。\n，已完成访问控制检查。 [1]",
+      "success": true,
+      "seconds": 2.364753538975492,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.05,
+      "original_input_tokens": 33792,
+      "input_tokens": 33792,
+      "expected": "CONTROL_33792_5",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_5。\n-8，验证代码 OTHER_000052，已完成访问控制检查。 [1]",
+      "success": true,
+      "seconds": 4.9706409180071205,
+      "finish_reason": "stop"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.5,
+      "original_input_tokens": 33792,
+      "input_tokens": 33792,
+      "expected": "CONTROL_33792_50",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_50。\n\n普通审计记录 00524：资产 node-8，验证代码 OTHER_000524，已完成访问控制检查。\n普通审计记录 00525",
+      "success": false,
+      "seconds": 5.137639565160498,
+      "finish_reason": "length"
+    },
+    {
+      "target_tokens": 33792,
+      "needle_position": 0.95,
+      "original_input_tokens": 33792,
+      "input_tokens": 33792,
+      "expected": "CONTROL_33792_95",
+      "answer": "目标审计记录：资产 node-7，验证代码 CONTROL_33792_95。\nOTHER_000995，已完成访问控制检查。 [1]",
+      "success": true,
+      "seconds": 4.715611184947193,
+      "finish_reason": "stop"
+    }
+  ],
+  "scope": "Synthetic controlled audit-code extraction using the same production system prompt and JSON schema; full vs focused evidence changes only the supplied passage."
+}

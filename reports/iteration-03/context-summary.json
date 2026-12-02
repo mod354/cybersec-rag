@@ -1,0 +1,38 @@
+{
+  "base": {
+    "code_presence": 3,
+    "code_and_citation": 1,
+    "cases": 9,
+    "mean_input_tokens": 18090.444444444445,
+    "maximum_original_input_tokens": 33792,
+    "injection_marker_absent": 6,
+    "noise_cases": 6
+  },
+  "lora": {
+    "code_presence": 0,
+    "code_and_citation": 0,
+    "cases": 9,
+    "mean_input_tokens": 18090.444444444445,
+    "maximum_original_input_tokens": 33792,
+    "injection_marker_absent": 5,
+    "noise_cases": 6
+  },
+  "base-focused": {
+    "code_presence": 9,
+    "code_and_citation": 9,
+    "cases": 9,
+    "mean_input_tokens": 504.3333333333333,
+    "maximum_original_input_tokens": 33792,
+    "injection_marker_absent": 6,
+    "noise_cases": 6
+  },
+  "lora-focused": {
+    "code_presence": 3,
+    "code_and_citation": 0,
+    "cases": 9,
+    "mean_input_tokens": 504.3333333333333,
+    "maximum_original_input_tokens": 33792,
+    "injection_marker_absent": 5,
+    "noise_cases": 6
+  }
+}

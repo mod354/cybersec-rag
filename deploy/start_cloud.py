@@ -13,7 +13,7 @@ for required in [infer,api,root.parent/'models/Qwen3.5-9B/config.json',root/'dat
     if not required.exists():raise SystemExit(f'Missing prerequisite: {required}')
 base=os.environ.copy()
 base.update(HF_HUB_OFFLINE='1',LLM_BASE_URL='http://127.0.0.1:8000/v1',LLM_MODEL='Qwen/Qwen3.5-9B',
-    LLM_CONTEXT_TOKENS='8192',LLM_MAX_OUTPUT_TOKENS='1200',RAG_INDEX_DIR=str(root/'data/index-bge'),
+    LLM_CONTEXT_TOKENS='34816',LLM_MAX_OUTPUT_TOKENS='1200',RAG_INDEX_DIR=str(root/'data/index-bge'),
     EMBEDDING_BASE_URL='http://127.0.0.1:8001',MIN_SCORE='0.60',TOP_K='5',
     RETRIEVAL_MODE=os.getenv('RETRIEVAL_MODE','hybrid'),RERANK_BASE_URL='http://127.0.0.1:8002')
 model_env=base.copy();model_env['PATH']=str(infer.parent)+os.pathsep+base.get('PATH','');model_env['MODEL_PATH']=str(root.parent/'models/Qwen3.5-9B')

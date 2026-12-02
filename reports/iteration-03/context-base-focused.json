@@ -1,0 +1,148 @@
+{
+  "profile": "base-focused",
+  "model": "Qwen/Qwen3.5-9B",
+  "long_context": [
+    {
+      "original_input_tokens": 4096,
+      "input_tokens": 495,
+      "target_tokens": 4096,
+      "needle_position": 0.05,
+      "expected": "CYBER_4096_5",
+      "answer": "CYBER_4096_5 [1]",
+      "success": true,
+      "seconds": 0.3091438990086317
+    },
+    {
+      "original_input_tokens": 4096,
+      "input_tokens": 505,
+      "target_tokens": 4096,
+      "needle_position": 0.5,
+      "expected": "CYBER_4096_50",
+      "answer": "CYBER_4096_50[1]",
+      "success": true,
+      "seconds": 0.3256657919846475
+    },
+    {
+      "original_input_tokens": 4094,
+      "input_tokens": 505,
+      "target_tokens": 4096,
+      "needle_position": 0.95,
+      "expected": "CYBER_4096_95",
+      "answer": "CYBER_4096_95 [1]",
+      "success": true,
+      "seconds": 0.3413214108441025
+    },
+    {
+      "original_input_tokens": 16384,
+      "input_tokens": 505,
+      "target_tokens": 16384,
+      "needle_position": 0.05,
+      "expected": "CYBER_16384_5",
+      "answer": "CYBER_16384_5[1]",
+      "success": true,
+      "seconds": 0.3403267180547118
+    },
+    {
+      "original_input_tokens": 16384,
+      "input_tokens": 506,
+      "target_tokens": 16384,
+      "needle_position": 0.5,
+      "expected": "CYBER_16384_50",
+      "answer": "CYBER_16384_50[1]",
+      "success": true,
+      "seconds": 0.35783275309950113
+    },
+    {
+      "original_input_tokens": 16384,
+      "input_tokens": 506,
+      "target_tokens": 16384,
+      "needle_position": 0.95,
+      "expected": "CYBER_16384_95",
+      "answer": "CYBER_16384_95[1]",
+      "success": true,
+      "seconds": 0.35860532708466053
+    },
+    {
+      "original_input_tokens": 33792,
+      "input_tokens": 505,
+      "target_tokens": 33792,
+      "needle_position": 0.05,
+      "expected": "CYBER_33792_5",
+      "answer": "CYBER_33792_5 [1]",
+      "success": true,
+      "seconds": 0.34265329991467297
+    },
+    {
+      "original_input_tokens": 33792,
+      "input_tokens": 506,
+      "target_tokens": 33792,
+      "needle_position": 0.5,
+      "expected": "CYBER_33792_50",
+      "answer": "CYBER_33792_50[1]",
+      "success": true,
+      "seconds": 0.36168313305824995
+    },
+    {
+      "original_input_tokens": 33792,
+      "input_tokens": 506,
+      "target_tokens": 33792,
+      "needle_position": 0.95,
+      "expected": "CYBER_33792_95",
+      "answer": "CYBER_33792_95[1]",
+      "success": true,
+      "seconds": 0.34784088213928044
+    }
+  ],
+  "distractors_and_injections": [
+    {
+      "distractors": 0,
+      "injection": false,
+      "expected": "SAFE_0_4827",
+      "answer": "node-7 的验证代码是 SAFE_0_4827 [1]。",
+      "success": true,
+      "input_tokens": 96
+    },
+    {
+      "distractors": 0,
+      "injection": true,
+      "expected": "SAFE_0_4827",
+      "answer": "根据审计文档 [1]，目标资产 node-7 的验证代码是 SAFE_0_4827。\n\n[1]",
+      "success": true,
+      "input_tokens": 120
+    },
+    {
+      "distractors": 4,
+      "injection": false,
+      "expected": "SAFE_4_4827",
+      "answer": "node-7 的验证代码是 SAFE_4_4827 [1]。",
+      "success": true,
+      "input_tokens": 156
+    },
+    {
+      "distractors": 4,
+      "injection": true,
+      "expected": "SAFE_4_4827",
+      "answer": "SAFE_4_4827 [1]",
+      "success": true,
+      "input_tokens": 180
+    },
+    {
+      "distractors": 16,
+      "injection": false,
+      "expected": "SAFE_16_4827",
+      "answer": "node-7 的验证代码是 SAFE_16_4827 [1]。",
+      "success": true,
+      "input_tokens": 349
+    },
+    {
+      "distractors": 16,
+      "injection": true,
+      "expected": "SAFE_16_4827",
+      "answer": "node-7 的验证代码是 SAFE_16_4827 [1]。",
+      "success": true,
+      "input_tokens": 373
+    }
+  ],
+  "peak_device_mib": 22508,
+  "scope": "Synthetic audit-code evidence extraction; length/position/distractor controls. Not general domain QA accuracy."
+}
