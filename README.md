@@ -64,6 +64,8 @@ ssh -N -L 8080:127.0.0.1:8080 -p <实例端口> -i <本机私钥路径> root@<�
 
 ## 复现与记录
 
+数据处理、索引构建和运行验证均有对应脚本，下面列出复现时需要使用的文件及其记录位置。
+
 - 原始资料 `data/raw`，清洗划分 `data/processed`，正式索引 `data/index-bge`。
 - `scripts/prepare_data.py` 清洗去重和分组划分；`scripts/build_dense_index.py` 构建 BGE 索引。
 - 生成模型下载脚本 `scripts/download_generation_model.py` 使用独立下载环境的 ModelScope。
@@ -72,6 +74,12 @@ ssh -N -L 8080:127.0.0.1:8080 -p <实例端口> -i <本机私钥路径> root@<�
 - 界面验证开发依赖见 `requirements-dev.txt`；`scripts/smoke_browser.py` 执行真实浏览器问答测试。
 - 数据、模型缓存和 `.env` 不纳入 Git。不要提交 SSH 私钥。
 
-[迭代报告](docs/iteration-report.md)
+## 迭代报告
+
+当前已完成基础 RAG 问答链路、AutoDL 模型部署、流式对话和原文引用交互。这一阶段的实现过程与运行结果整理在以下报告中：
+
+[迭代1：基础 RAG 系统搭建与交互优化](docs/iteration-report.md)
+
+报告按运行环境、依赖安装、数据与模型、文件作用、RAG 数据流和启动方式展开，并记录部署与交互优化中遇到的问题及解决方法。文中附有实际运行截图、推理加速结果和曲线分析，便于结合代码查看本阶段的实现效果。
 
 基础联调已通过，完整质量基准尚未完成。当前相似度阈值为初始值 0.60，尚未完成开发集标定。引用编号校验不等同于逐句事实核验；公开 QA 资料可能存在概念错误。
