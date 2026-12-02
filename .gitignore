@@ -16,7 +16,7 @@ data/index-bge/
 DESIGN.md
 PRODUCT.md
 docs/*
-!docs/weekly-report.md
+!docs/iteration-report.md
 models/
 envs/
 .ssh/
@@ -29,12 +29,12 @@ envs/
 
 # Publish the report assets and reproducible measurement records
 reports/*
-!reports/weekly-report/
+!reports/iteration-report/
 !reports/performance/
 !reports/week1/
-reports/weekly-report/*
-!reports/weekly-report/*.png
-!reports/weekly-report/ui-check.json
+reports/iteration-report/*
+!reports/iteration-report/*.png
+!reports/iteration-report/ui-check.json
 reports/performance/*
 !reports/performance/inference-acceleration.png
 !reports/performance/eager.json

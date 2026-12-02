@@ -133,16 +133,16 @@ ssh -N -L 8080:127.0.0.1:8080 -p <SSH端口> -i <私钥文件> <用户名>@<实�
 
 用户问题在右侧，助手回答在左侧。回答完成后不附加耗时或生成方式标签。
 
-![真实问答界面](../reports/weekly-report/chat.png)
+![真实问答界面](../reports/iteration-report/chat.png)
 
 ### 流式输出
 
 模型生成时文字逐步显示，用户可以通过输入框旁的按钮停止生成。
 
-![真实流式输出](../reports/weekly-report/streaming.png)
+![真实流式输出](../reports/iteration-report/streaming.png)
 
 ### 引用原文查阅
 
 点击回答中的引用编号，展开对应资料和来源链接。
 
-![真实引用来源抽屉](../reports/weekly-report/sources.png)
+![真实引用来源抽屉](../reports/iteration-report/sources.png)

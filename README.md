@@ -34,7 +34,7 @@ cybersec-rag/
 ├── web/                    # 对话页面、样式与流式交互
 ├── scripts/                # 数据处理、索引构建与实验验证
 ├── deploy/                 # 环境安装、模型启动与预热脚本
-├── docs/                   # 项目周报
+├── docs/                   # 迭代报告
 ├── reports/                # 运行截图、数据审计与实验记录
 ├── data/                   # 运行时数据与索引，不随仓库提交
 ├── environment.yml         # Anaconda 开发环境
@@ -72,6 +72,6 @@ ssh -N -L 8080:127.0.0.1:8080 -p <实例端口> -i <本机私钥路径> root@<�
 - 界面验证开发依赖见 `requirements-dev.txt`；`scripts/smoke_browser.py` 执行真实浏览器问答测试。
 - 数据、模型缓存和 `.env` 不纳入 Git。不要提交 SSH 私钥。
 
-[项目周报与运行说明](docs/weekly-report.md)
+[迭代报告](docs/iteration-report.md)
 
 基础联调已通过，完整质量基准尚未完成。当前相似度阈值为初始值 0.60，尚未完成开发集标定。引用编号校验不等同于逐句事实核验；公开 QA 资料可能存在概念错误。
