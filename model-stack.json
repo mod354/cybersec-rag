@@ -25,7 +25,10 @@
   },
   "reranker": {
     "id": "BAAI/bge-reranker-base",
-    "state": "selected for second iteration; not loaded"
+    "state": "optional CPU reranking service",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "weights_sha256": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd",
+    "port": 8002
   },
   "services": {
     "model": 8000,
@@ -33,5 +36,17 @@
     "api": 8080,
     "bind": "127.0.0.1",
     "location": "AutoDL"
+  },
+  "retrieval": {
+    "mode": "hybrid",
+    "top_k": 5,
+    "candidates_per_route": 24,
+    "rrf_constant": 60,
+    "minimum_dense_score": 0.6,
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "tokenizer": "CJK characters+bigrams and technical identifiers"
+    }
   }
 }
