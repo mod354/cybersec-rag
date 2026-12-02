@@ -50,3 +50,9 @@ reports/week1/*
 !reports/week1/data-checks.json
 !reports/week1/functional-checks.json
 !reports/week1/dataset-revision.txt
+
+# Iteration checkpoints and local training artifacts
+data/sft/
+output/
+deliverables/
+!reports/iteration-02/

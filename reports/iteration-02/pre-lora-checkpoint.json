@@ -1,0 +1,18 @@
+{
+  "stage": "iteration-02-pre-lora",
+  "generator": "Qwen/Qwen3.5-9B",
+  "precision": "bfloat16",
+  "adapter_attached": false,
+  "training_started": false,
+  "default_retrieval": "hybrid",
+  "top_k": 5,
+  "tests_passed": 12,
+  "retrieval_evaluation": {
+    "frozen_test_cases": 26,
+    "dense_anchor_recall_at_5": 0.34615384615384615,
+    "hybrid_anchor_recall_at_5": 0.5,
+    "dense_anchor_mrr_at_10": 0.24267399267399267,
+    "hybrid_anchor_mrr_at_10": 0.3179945054945055
+  },
+  "scope": "Code and observed retrieval/functional records before LoRA. Domain accuracy, citation F1 and hallucination rate are not inferred from anchor retrieval."
+}

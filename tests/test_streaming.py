@@ -85,3 +85,9 @@ def test_closing_stream_releases_upstream_and_concurrency_gate(monkeypatch):
         await stream.aclose()
         assert state['closed'] and backend.gate._value==1
     asyncio.run(run())
+
+def test_model_insufficient_evidence_becomes_canonical_refusal(setup):
+    install,calls,client=setup;install('【证据不足】以下是未验证的猜测。')
+    seq=events(client.post('/api/chat/stream',json={'question':'这个未公开版本何时修复？'}))
+    assert seq[-1]['mode']=='evidence_gate' and seq[-1]['refused']
+    assert '猜测' not in seq[-1]['answer']

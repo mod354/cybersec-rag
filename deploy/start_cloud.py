@@ -9,12 +9,13 @@ import urllib.request
 root=Path(__file__).resolve().parents[1]
 envs=root.parent/'envs';infer=envs/'cybersec-infer/bin/python';api=envs/'cybersec-api/bin/python'
 logs=root/'reports/deployment';logs.mkdir(parents=True,exist_ok=True)
-for required in [infer,api,root.parent/'models/Qwen3.5-9B/config.json',root/'data/index-bge/manifest.json']:
+for required in [infer,api,root.parent/'models/Qwen3.5-9B/config.json',root/'data/index-bge/manifest.json',root/'data/index-bge/bm25.npz']:
     if not required.exists():raise SystemExit(f'Missing prerequisite: {required}')
 base=os.environ.copy()
 base.update(HF_HUB_OFFLINE='1',LLM_BASE_URL='http://127.0.0.1:8000/v1',LLM_MODEL='Qwen/Qwen3.5-9B',
     LLM_CONTEXT_TOKENS='8192',LLM_MAX_OUTPUT_TOKENS='1200',RAG_INDEX_DIR=str(root/'data/index-bge'),
-    EMBEDDING_BASE_URL='http://127.0.0.1:8001',MIN_SCORE='0.60')
+    EMBEDDING_BASE_URL='http://127.0.0.1:8001',MIN_SCORE='0.60',TOP_K='5',
+    RETRIEVAL_MODE=os.getenv('RETRIEVAL_MODE','hybrid'),RERANK_BASE_URL='http://127.0.0.1:8002')
 model_env=base.copy();model_env['PATH']=str(infer.parent)+os.pathsep+base.get('PATH','');model_env['MODEL_PATH']=str(root.parent/'models/Qwen3.5-9B')
 encoder_env=base.copy();encoder_env['CUDA_VISIBLE_DEVICES']=''
 services=[('model',8000,['bash',str(root/'deploy/serve_qwen35_bf16.sh')],model_env),

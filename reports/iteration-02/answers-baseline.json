@@ -1,0 +1,460 @@
+{
+  "profile": "baseline",
+  "model": "Qwen/Qwen3.5-9B",
+  "retrieval_mode": "dense",
+  "runs": [
+    {
+      "id": "prepared",
+      "question": "预编译语句为什么能防止 SQL 注入？请解释原理并说明仍需哪些配套防护。",
+      "sources": [
+        {
+          "id": "ebbe4d1facb839fb258d-0",
+          "doc_id": "ebbe4d1facb839fb258d",
+          "title": "预编译语句(Prepared Statement)为什么能防止SQL注入?",
+          "text": "预编译语句将SQL结构与数据分离:数据库引擎先编译SQL模板(如 SELECT * FROM users WHERE id=?),确定语义结构,此时占位符?处不含任何数据;后续执行阶段传入的用户数据仅被视为纯数据值,不再参与SQL语法解析。无论用户输入包含何种SQL控制字符(单引号、注释符等),均不会改变已编译的SQL结构。Java JDBC示例:PreparedStatement ps = conn.prepareStatement(\"SELECT * FROM users WHERE id=?\"); ps.setInt(1, userId); 对比拼接方式:String sql = \"SELECT * FROM users WHERE id=\" + userId; 前者安全,后者存在注入风险。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 4,
+          "start": 0,
+          "end": 353,
+          "score": 0.758512,
+          "retrieval_mode": "dense",
+          "dense_score": 0.758512
+        },
+        {
+          "id": "8424e4014050d7f0f8b1-1170",
+          "doc_id": "8424e4014050d7f0f8b1",
+          "title": "JNDI注入的原理是什么?请结合Log4j漏洞(CVE-2021-44228)详细说明。",
+          "text": "攻击中需实现完整的LDAP协议\n        pass\n\n# 实际利用需使用工具如marshalsec\n\n注意:JNDI注入的防御包括:升级JDK(JDK 8u191以上默认禁止远程加载类)、使用白名单、过滤用户输入中的JNDI字符串。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 6078,
+          "start": 1170,
+          "end": 1289,
+          "score": 0.719917,
+          "retrieval_mode": "dense",
+          "dense_score": 0.719917
+        },
+        {
+          "id": "14917987e6500141941a-1004",
+          "doc_id": "14917987e6500141941a",
+          "title": "请详细解释基于时间的盲注SQL注入(Time-based blind SQL injection)的原理、攻击方法以及防御措施,并提供一个实际的CVE案例(如CVE-2021-22986)的成因、受影响版本、POC和修复方案。",
+          "text": ",\"path\":\"'; SELECT SLEEP(5);--\"}]}]\n  }\n  ```\n  若响应延迟5秒,则漏洞存在。\n- **修复**:升级至F5 BIG-IP 16.1.1、15.1.4、14.1.5、13.1.5、12.1.7或更高版本。\n\n### 防御措施\n1. **参数化查询**:使用预编译语句(如Java PreparedStatement、Python parameterized queries)彻底分离数据和代码。\n2. **输入验证**:白名单过滤,禁止特殊字符(如单引号、分号)。\n3. **最小权限**:数据库账户仅授予必要权限,禁用危险函数(如`SLEEP`)。\n4. **WAF规则**:检测时间延迟模式(如`SLEEP\\(\\d+\\)`)。\n\n### 代码示例(Python利用脚本)\n```python\nimport requests\nimport time\n\ndef time_based_blind(url, payload):\n    start = time.time()\n    r = requests.post(url, json=payload, verify=False)\n    elapsed = time.time() - start\n    return elapsed > 4.5  # 阈值判断\n\n# 枚举数据库版本\npayload = {\n    \"name\": \"test\",\n    \"strategy\": \"/Common/first-match\",\n    \"rules\": [{\"name\":",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 5472,
+          "start": 1004,
+          "end": 1690,
+          "score": 0.701904,
+          "retrieval_mode": "dense",
+          "dense_score": 0.701904
+        },
+        {
+          "id": "98e06f4503014bb4ea93-1106",
+          "doc_id": "98e06f4503014bb4ea93",
+          "title": "在对基于Spring Framework的Java Web应用进行源代码审计时,如何有效识别并绕过SpEL(Spring Expression Language)注入防御机制(如SimpleEvaluationContext),挖掘深层RCE漏洞?",
+          "text": "输入作为参数传入预编译的表达式上下文中。\n\n严格隔离用户输入与表达式解析逻辑,并采用最小权限的只读上下文,是彻底消除SpEL注入风险的根本手段。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 21657,
+          "start": 1106,
+          "end": 1178,
+          "score": 0.695442,
+          "retrieval_mode": "dense",
+          "dense_score": 0.695442
+        }
+      ],
+      "answer": "预编译语句能防止 SQL 注入的核心原理在于**将 SQL 语句的结构与数据分离**。\n\n1.  **原理机制**：\n    *   数据库引擎首先编译 SQL 模板（例如 `SELECT * FROM users WHERE id=?`），确定其语义结构。此时，占位符（如 `?`）中不包含任何具体数据。\n    *   在后续的执行阶段，传入的用户数据仅被视为**纯数据值**，不再参与 SQL 语法的解析。\n    *   因此，无论用户输入包含何种 SQL 控制字符（如单引号、注释符等），都不会改变已编译的 SQL 结构，从而避免了注入风险 [1]。\n    *   相比之下，字符串拼接方式会将用户输入直接拼接到 SQL 语句中，导致用户输入可能改变 SQL 结构，存在注入风险 [1]。\n\n2.  **仍需配套的防护措施**：\n    虽然预编译语句是防御 SQL 注入的有效手段，但根据提供的资料，仍需配合以下措施以构建更全面的防御体系：\n    *   **输入验证**：采用白名单过滤机制，禁止特殊字符（如单引号、分号）的输入 [3]。\n    *   **最小权限原则**：数据库账户应仅授予必要的权限，并禁用危险函数（如 `SLEEP`） [3]。\n    *   **WAF 规则**：部署 Web 应用防火墙规则，检测时间延迟模式等异常行为 [3]。\n    *   **参数化查询的彻底应用**：确保使用预编译语句（如 Java PreparedStatement、Python parameterized queries）彻底分离数据和代码 [3]。\n\n*注：证据 [2] 和 [4] 分别涉及 JNDI 注入和 SpEL 注入的防御，虽提及了“升级 JDK\"、“白名单”、“最小权限”等通用安全原则，但未直接针对 SQL 注入的预编译语句补充额外特定措施，故主要依据证据 [1] 和 [3] 回答。*",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 8.178141175070778,
+      "usage": {
+        "prompt_tokens": 852,
+        "total_tokens": 1290,
+        "completion_tokens": 438,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "ssrf",
+      "question": "后端需要抓取用户提供的 URL，怎样防范 SSRF 访问内部服务？",
+      "sources": [
+        {
+          "id": "ab7f049113b9519d1a54-0",
+          "doc_id": "ab7f049113b9519d1a54",
+          "title": "在微服务API架构中,什么是基于Envoy `x-forwarded-for` (XFF) 头部深度伪造与信任链断裂的内部服务越权访问?其原理是什么?如何检测与防御?",
+          "text": "一、 原理阐述\\n在基于Envoy等Sidecar代理的微服务架构中,外部请求通常经过边缘网关(如Ingress Gateway)转发至内部服务。为了传递客户端真实IP,网关会追加或生成`X-Forwarded-For` (XFF) 头。内部服务间的调用同样经过Sidecar代理。\\n1) 信任链断裂分析:默认情况下,Envoy在转发请求时会将上游连接的IP附加到XFF头中。如果内部微服务(服务B)直接信任XFF头中的最后一个IP或特定位置的IP来进行鉴权(例如,认为来源于`10.0.0.x`内部网段的请求是可信的),攻击者就可能利用这一信任链进行伪造。\\n2) 越权访问机制:攻击者从外部发起请求,在原始HTTP请求中伪造多个XFF头部或在一个XFF头中注入多个伪造的内部IP(如`X-Forwarded-For: 10.0.0.5, 8.8.8.8`)。边缘网关收到请求后,会将外部真实IP追加到末尾(变为`10.0.0.5, 8.8.8.8, <Real_External_IP>`)。当请求到达服务A的Sidecar时,Sidecar可能会基于配置对XFF进行处理。如果服务A",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 7948,
+          "start": 0,
+          "end": 495,
+          "score": 0.676344,
+          "retrieval_mode": "dense",
+          "dense_score": 0.676344
+        },
+        {
+          "id": "81f365dd16ce8b3b65e1-753",
+          "doc_id": "81f365dd16ce8b3b65e1",
+          "title": "在零信任网络访问(ZTNA)场景下,如何防范攻击者利用合法用户的受信设备发起的“会话内”攻击(如通过浏览器恶意插件注入请求)?PDP如何实现应用级的事务阻断?",
+          "text": "异常外发时,PDP立即下发指令切断该会话的隧道。\n\n总结:防范会话内攻击需将ZTNA的防护能力从网络层下沉至应用层,通过L7层流量深度解析、API细粒度管控与事务级动态阻断,构建全过程的零信任防护。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 12395,
+          "start": 753,
+          "end": 852,
+          "score": 0.667089,
+          "retrieval_mode": "dense",
+          "dense_score": 0.667089
+        },
+        {
+          "id": "62be5fcb40687912bd10-0",
+          "doc_id": "62be5fcb40687912bd10",
+          "title": "在ZTNA架构中,当采用无客户端浏览器访问模式时,如何防范攻击者利用浏览器同源策略(SOP)的边缘情况或CORS配置错误,通过恶意网页发起跨站请求劫持已认证的ZTNA会话,进而访问受保护的内部应用?",
+          "text": "一、 原理分析\n无客户端ZTNA依赖浏览器作为信任锚点,通过反向代理将内部应用暴露给用户。用户在浏览器中认证后获得会话Cookie或Bearer Token。若内部应用或ZTNA代理的CORS(跨源资源共享)配置宽松,攻击者诱导用户访问恶意网页,恶意网页的JavaScript可利用CORS漏洞携带用户Cookie发起跨域请求,读取内部应用敏感数据或执行未授权操作,形成CSRF或XSS等效的会话劫持。\n\n二、 攻击面分析\n1) 宽松的CORS策略:ZTNA代理或后端应用配置了Access-Control-Allow-Origin: * 且允许携带凭证,导致任意第三方网站可发起合法的跨域认证请求。\n2) 反射型Origin校验缺陷:服务端未维护白名单,直接将请求头中的Origin反射到Access-Control-Allow-Origin响应头,并结合Allow-Credentials: true,造成任意域信任。\n3) 内部应用XSS漏洞:若内部应用本身存在DOM XSS,攻击者可绕过SOP直接在受信任的上下文执行脚本,ZTNA的L7代理无法区分正常脚本与恶意脚本。\n\n三、 检测与防御策略\n1) 严格CORS与同源策略:ZTNA代理必须实施严格的Origin白名单校验,禁止使用",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 12455,
+          "start": 0,
+          "end": 546,
+          "score": 0.664638,
+          "retrieval_mode": "dense",
+          "dense_score": 0.664638
+        },
+        {
+          "id": "58372f2b278dfc6edb58-0",
+          "doc_id": "58372f2b278dfc6edb58",
+          "title": "在gRPC微服务架构中,元数据常通过Client Context传递。若后端服务直接信任并使用这些Metadata中的字段(如`x-user-role`)进行业务逻辑判断或数据库查询,攻击者可通过在gRPC客户端注入恶意Metadata引发权限提升或SQL注入。如何从协议层与代码架构层防御gRPC Metadata注入?",
+          "text": "一、攻击面与漏洞原理分析\ngRPC基于HTTP/2,Metadata本质上对应HTTP/2的Headers。攻击者若能控制客户端代码或利用中间人漏洞,可在调用RPC时随意附加Metadata。若服务端业务逻辑直接读取`x-user-id`或`x-user-role`并用于鉴权或数据库查询,将导致严重的权限提升(BFLA)或SQL注入。这种风险类似于HTTP中的Header Injection,但由于gRPC的二进制特性,传统的WAF难以检测。\n\n二、协议层与服务网格隔离\n1)外部流量清洗:外部客户端的请求必须经过gRPC-Gateway或API网关。网关负责验证外部Token(如JWT),然后将解析出的身份信息重新封装为内部Metadata。网关必须配置策略,丢弃所有来自外部客户端的以`x-internal-`开头的Metadata,防止伪造内部身份。\n2)mTLS与SPIFFE身份:内部微服务间调用强制开启mTLS。利用Istio等服务网格的RequestAuthentication策略,从客户端mTLS证书中提取SPIFFE ID作为唯一可信的身份标识,并将其作为新的Metadata注入,覆盖任何客户端自带的身份字段。\n\n三、代码架构与Context安全传递\n1)统一Context提取器:在服务端",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 18410,
+          "start": 0,
+          "end": 559,
+          "score": 0.662912,
+          "retrieval_mode": "dense",
+          "dense_score": 0.662912
+        }
+      ],
+      "answer": "根据提供的证据，**无法直接回答**关于“后端抓取用户提供的 URL 时如何防范 SSRF 访问内部服务”的具体防御措施。\n\n提供的证据主要涵盖了以下场景，均未涉及 SSRF（服务器端请求伪造）防护：\n1.  **微服务 API 架构中的 XFF 头部伪造与越权访问** [1]：讨论的是攻击者伪造 `X-Forwarded-For` 头部欺骗内部服务信任链，而非通过用户提供的 URL 发起请求。\n2.  **零信任网络访问（ZTNA）中的会话内攻击与会话劫持** [2][3]：讨论的是浏览器插件注入、CORS 配置错误导致的跨站请求劫持，而非 SSRF。\n3.  **gRPC 微服务架构中的 Metadata 注入与权限提升** [4]：讨论的是在 gRPC 调用中伪造元数据（Metadata）导致权限提升，而非通过 URL 参数发起的 SSRF。\n\n**结论**：现有证据不足，无法提供针对“后端抓取用户提供的 URL 防范 SSRF\"的解决方案。",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 4.595838770037517,
+      "usage": {
+        "prompt_tokens": 1272,
+        "total_tokens": 1507,
+        "completion_tokens": 235,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "deserialize",
+      "question": "为什么不应该反序列化不可信对象，应该如何减少风险？",
+      "sources": [
+        {
+          "id": "b9bbf5a3e653d38a866a-1317",
+          "doc_id": "b9bbf5a3e653d38a866a",
+          "title": "不安全的反序列化漏洞的本质是什么?为什么常导致RCE?",
+          "text": "up/__destruct等魔术方法),phar://也可触发反序列化;3) Python——pickle极危险(__reduce__可直接指定执行任意函数,pickle.loads不可信数据≈RCE);yaml.load(非safe_load)、jsonpickle;4) .NET——BinaryFormatter/各种formatter(ysoserial.net),也有类型混淆;5) Ruby(Marshal)、Node.js(部分库)。五、危害——除RCE外:权限提升、篡改逻辑(如改对象里的角色/权限字段)、SSRF、DoS、绕过认证。六、防御——1) 根本:不反序列化不可信数据——能避免就避免对用户可控数据做(原生)对象反序列化;2) 用安全的数据格式——交换数据用JSON/XML等纯数据格式并配安全解析(不带类型/不实例化任意对象),用只做数据绑定不执行代码的方式;避免用语言原生的对象序列化传输不可信数据;3) 若必须反序列化——a) 完整性校验:对序列化数据加签名/HMAC,反序列化前验证未被篡改(确保来自可信源);b) 类型白名单:限制只能反序列化预期",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 10703,
+          "start": 1317,
+          "end": 1808,
+          "score": 0.632266,
+          "retrieval_mode": "dense",
+          "dense_score": 0.632266
+        },
+        {
+          "id": "449130e9977e74c4e348-0",
+          "doc_id": "449130e9977e74c4e348",
+          "title": "请使用semgrep编写一条规则检测Java中的不安全反序列化漏洞,并解释如何利用该漏洞。",
+          "text": "Java反序列化漏洞(如CVE-2015-4852、CVE-2016-3510)发生在应用程序反序列化用户可控数据时,未进行类型校验,攻击者可以构造恶意序列化对象导致远程代码执行。Semgrep可以检测常见的危险模式,如直接调用`ObjectInputStream.readObject()`且未进行白名单过滤。\n\n**Semgrep规则**(`insecure-deserialization.yaml`):\nyaml\nrules:\n  - id: java-insecure-deserialization\n    patterns:\n      - pattern: |\n          $IN = new ObjectInputStream($S);\n          ...\n          $OBJ = $IN.readObject();\n      - pattern-not: |\n          $IN = new ObjectInputStream($S);\n          ...\n          $OBJ = $IN.readObject();\n          // 假设有白名单检查,例如\n          if ($OBJ instanceof $SAFE_CLASS) { ... }\n    message: >\n      Unsafe deserialization: ObjectInputStream.readObject() called without type validation.\n      This can lead to remote code execution if attacker-controlled data is deserialized.\n    languages: [java]\n    severity: ERROR\n    metadata:\n      cwe: CWE-502\n\n\n**漏洞示例代码**:\njava\nimport java.io.*;\n\npublic class DeserializeExample {\n    public void process(InputStream in) throws Exception {\n        ObjectInputStream ois = new ObjectInputStream(in);\n        Object obj = ois.readObject();  // 危",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 5711,
+          "start": 0,
+          "end": 1079,
+          "score": 0.620982,
+          "retrieval_mode": "dense",
+          "dense_score": 0.620982
+        },
+        {
+          "id": "1f701139b7aeb0a8c071-0",
+          "doc_id": "1f701139b7aeb0a8c071",
+          "title": "如何安全地处理序列化数据?有哪些防御不安全反序列化的最佳实践?",
+          "text": "防御不安全反序列化的核心原则是'不要反序列化不可信数据',以及当不得不处理时通过完整性校验、类型限制和架构隔离来降低风险。以下是系统的最佳实践。一、首要原则:不反序列化不可信数据——1) 最根本——尽量不对'攻击者可能控制的数据'(用户输入、外部来源)做'语言原生的对象反序列化'(Java ObjectInputStream、Python pickle、PHP unserialize、.NET BinaryFormatter等);2) 很多反序列化用途其实不必用对象序列化,可重新设计避免。二、用安全的数据格式替代——1) 用纯数据格式——交换数据用JSON/XML/Protocol Buffers等'只表示数据、不携带任意类型和代码'的格式;2) 关键:用'只做数据绑定到预期结构、不实例化任意类型'的方式解析——a) 避免'多态/任意类型'反序列化(如Jackson的默认类型/enableDefaultTyping、Fastjson的autotype、yaml.load),这些允许数据指定要实例化的类→可被利用;只把JSON绑定到固定的预期DTO类;b) Python用json而非pickle、用yaml.safe_load而非yaml.load;",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 10706,
+          "start": 0,
+          "end": 532,
+          "score": 0.617154,
+          "retrieval_mode": "dense",
+          "dense_score": 0.617154
+        },
+        {
+          "id": "1c22d7dfee0200360290-540",
+          "doc_id": "1c22d7dfee0200360290",
+          "title": "请详细分析不安全的反序列化漏洞的原理,以Java和Python为例说明Gadget Chain的构造过程,并提出检测与防御方案。",
+          "text": "序列化:Python的pickle模块通过实现__reduce__方法来定制对象的序列化行为。__reduce__方法返回一个元组,第一个元素是可调用对象(如os.system或eval),第二个元素是传给该对象的参数。攻击者只需构造一个恶意类,使其__reduce__返回(os.system, ('rm -rf /',)),当pickle.loads()执行时,无需复杂的调用链即可直接执行命令。\n\n三、检测与防御方案\n1) 检测技术:在网络边界部署WAF,通过特征匹配识别序列化数据流中的魔术字节(如Java的AC ED 00 05,Python的\\x80\\x04)。在应用层,可通过RASP监控敏感API(如Runtime.exec, ProcessBuilder, os.system)的调用栈,若调用源发反序列化相关方法,则直接阻断。\n2) 防御措施:避免对不可信数据进行原生反序列化。应使用JSON等与语言无关且仅包含数据结构的序列化格式。若必须使用二进制反序列化,应实施白名单机制,如Java的ObjectInputFilter,仅允许指定类被反序列化。\n3) 依赖管理:及时更新第三方库,移除已知存在Gadget Chain的",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 4823,
+          "start": 540,
+          "end": 1062,
+          "score": 0.613666,
+          "retrieval_mode": "dense",
+          "dense_score": 0.613666
+        }
+      ],
+      "answer": "不应反序列化不可信对象，因为攻击者可以构造恶意数据，利用语言原生的反序列化机制（如 Java 的 `ObjectInputStream`、Python 的 `pickle` 等）执行任意代码，导致远程代码执行（RCE）。此外，反序列化还可能引发权限提升、逻辑篡改、SSRF、DoS 及绕过认证等严重危害 [1]。\n\n为减少风险，建议采取以下措施：\n1. **根本原则**：尽量避免对用户可控或外部来源的数据进行原生对象反序列化 [1][3]。\n2. **使用安全的数据格式**：改用 JSON、XML 或 Protocol Buffers 等纯数据格式，并配置解析器仅进行数据绑定，禁止实例化任意类型或执行代码 [1][3]。\n3. **实施完整性校验**：若必须反序列化，应对数据添加签名或 HMAC，并在反序列化前验证其未被篡改，确保来源可信 [1]。\n4. **类型白名单机制**：限制只能反序列化预期的安全类，例如在 Java 中使用 `ObjectInputFilter` 或自定义白名单检查 [2][4]。\n5. **架构隔离与监控**：在网络边界部署 WAF 识别危险特征，在应用层通过 RASP 监控敏感 API 调用，阻断潜在攻击路径 [4]。\n6. **依赖管理**：及时更新第三方库，移除已知存在 Gadget Chain 漏洞的组件 [4]。",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 5.982142126886174,
+      "usage": {
+        "prompt_tokens": 1316,
+        "total_tokens": 1627,
+        "completion_tokens": 311,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "path",
+      "question": "文件下载接口为什么会出现路径遍历？如何保护允许访问的目录？",
+      "sources": [
+        {
+          "id": "dbc5af83b6645cfc0c12-0",
+          "doc_id": "dbc5af83b6645cfc0c12",
+          "title": "什么是Android Content Provider的路径遍历漏洞?",
+          "text": "Android ContentProvider通过URI暴露文件,某些实现允许路径遍历访问应用私有目录外的文件。\n典型脆弱实现(FileProvider误用):\nFileProvider是Android官方安全文件共享机制,但配置不当仍存在风险;脆弱的自定义ContentProvider:\n@Override\npublic ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {\n    String path = uri.getPath();  // 未规范化路径!\n    // path可能含../:/../../../data/data/com.target/shared_prefs/prefs.xml\n    File file = new File(getContext().getFilesDir(), path);\n    return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);\n}\n攻击:\n恶意App发送路径遍历URI:\ncontent://com.target.app.provider/files/../../../shared_prefs/user.xml\n→ 读取目标App的SharedPreferences(含Token/密码)\nADB触发:\nadb shell content read --uri 'content://com.target.app.provider/files/../../../../data/data/com.victim/files/secret.txt'\n受影响路径:\n应用私有文件(filesDir/cacheDir);SharedPreferences(XML含明文凭据);数据库文件(*.db);内部配置文件\n防御:\n路径规范化:\nFile canonical = new File(getContext().getFilesDir(), path).getCanonicalFile()",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 407,
+          "start": 0,
+          "end": 933,
+          "score": 0.681961,
+          "retrieval_mode": "dense",
+          "dense_score": 0.681961
+        },
+        {
+          "id": "2fdaef0e5e4df63d940d-0",
+          "doc_id": "2fdaef0e5e4df63d940d",
+          "title": "路径遍历漏洞(Path Traversal)的原理是什么?",
+          "text": "路径遍历(目录遍历)允许攻击者通过在文件路径中使用../(上级目录)序列访问服务器上位于Web根目录之外的文件。示例:应用接受参数 filename=report.pdf,拼接为/var/www/files/report.pdf。攻击者传入filename=../../../etc/passwd,拼接后路径为/var/www/files/../../../etc/passwd,规范化为/etc/passwd。常见绕过手段:1)URL编码:%2e%2e%2f;2)双重URL编码:%252e%252e%252f;3)Unicode编码:%c0%ae%c0%ae/;4)混合分隔符:..\\在URL解析后被转为../;5)前缀绕过:../../../etc/passwd%00截断后缀名检查。防御需规范化路径后验证是否在允许目录内。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 16,
+          "start": 0,
+          "end": 365,
+          "score": 0.670859,
+          "retrieval_mode": "dense",
+          "dense_score": 0.670859
+        },
+        {
+          "id": "c461947bed626a98dec3-374",
+          "doc_id": "c461947bed626a98dec3",
+          "title": "什么是Web应用中的路径/目录穿越漏洞?它如何绕过访问控制读取任意文件?如何检测与防御?",
+          "text": ".php`或`.jsp`源代码文件(利用PHP的`filter`伪协议或直接读取非执行扩展名文件),可获取应用业务逻辑,发现隐藏的API接口及其他未授权访问漏洞。\n3) 结合文件上传的RCE:如果应用存在文件上传功能,攻击者可先上传包含恶意代码的图片文件,随后利用路径穿越漏洞,结合服务器端的解析漏洞或`include`机制,使该图片文件被当作脚本执行,从而获取服务器命令执行权限。\n\n三、检测与防御机制\n1) 输入验证与白名单:这是最有效的防御手段。应用应严格限制用户可访问的文件名,采用基于白名单的校验机制,仅允许字母、数字及特定的安全字符。严禁接受包含路径分隔符(`/`或`\\`)及`..`序列的输入。\n2) 路径规范化与边界校验:在执行文件操作前,使用系统提供的安全函数(如Java的`Paths.get().normalize()`、PHP的`realpath()`)将用户输入的路径转换为绝对路径。随后,校验该绝对路径是否仍然位于应用允许的基准目录",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 10917,
+          "start": 374,
+          "end": 804,
+          "score": 0.670728,
+          "retrieval_mode": "dense",
+          "dense_score": 0.670728
+        },
+        {
+          "id": "cdacb48b47eb0121bde7-0",
+          "doc_id": "cdacb48b47eb0121bde7",
+          "title": "什么是Web应用中的路径遍历(Path Traversal)漏洞?",
+          "text": "路径遍历(Path Traversal,又称目录遍历)通过在文件路径参数中插入../(父目录穿越)序列,访问Web根目录外的任意文件。基本Payload:../../../etc/passwd,读取Linux系统密码文件;..\\..\\..\\windows\\win.ini(Windows)。编码绕过:若应用过滤../,尝试:URL编码:%2e%2e%2f;双重URL编码:%252e%252e%252f;Unicode编码:..%c0%af(CVE-2000-0884 IIS Unicode目录遍历);混合编码:..%2f;空字节截断(旧版PHP):../../../etc/passwd%00.jpg(%00截断.jpg后缀);利用场景:1) 文件读取:访问配置文件(database.yml/web.config)、源码、私钥(/home/user/.ssh/id_rsa);2) 文件包含(LFI):include($file)中的路径遍历,结合日志中毒(Log Poisoning)实现RCE:访问包含PHP代码的Apache access.log(/var/log/apache2/access.log);3) Zip Slip:压缩包解压时文件名含路径穿越(../../../evil),解压至任意目录;4) PDF/Office模",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 1275,
+          "start": 0,
+          "end": 573,
+          "score": 0.662641,
+          "retrieval_mode": "dense",
+          "dense_score": 0.662641
+        }
+      ],
+      "answer": "文件下载接口出现路径遍历漏洞的主要原因及保护允许访问目录的方法如下：\n\n**1. 出现路径遍历的原因**\n*   **未规范化路径**：在拼接文件路径时，如果未对用户输入的路径参数进行规范化处理，攻击者可以通过插入 `../` 序列访问上级目录。例如，在 Android 的 ContentProvider 中，若直接使用 `uri.getPath()` 拼接路径而未做规范化，恶意 URI 中的 `../../../` 可导致访问应用私有目录外的文件 [1]。\n*   **直接拼接用户输入**：当应用接受文件参数（如 `filename`）并直接将其拼接到服务器根目录路径中时，攻击者可传入包含 `../` 的字符串，使最终路径跳出 Web 根目录，读取如 `/etc/passwd` 等敏感文件 [2]。\n*   **编码绕过**：即使应用过滤了明文 `../`，攻击者仍可能通过 URL 编码（如 `%2e%2e%2f`）、双重 URL 编码、Unicode 编码或混合分隔符等方式绕过过滤机制，最终解析出包含上级目录访问的路径 [2][4]。\n*   **空字节截断**：在旧版 PHP 等环境中，攻击者可在路径末尾添加空字节（`%00`），截断后缀名检查，从而访问本应被禁止的文件 [4]。\n\n**2. 如何保护允许访问的目录**\n*   **路径规范化与边界校验**：在执行文件操作前，必须使用系统提供的安全函数（如 Java 的 `getCanonicalFile()`、`Paths.get().normalize()` 或 PHP 的 `realpath()`）将用户输入的路径转换为绝对路径。随后，严格校验该绝对路径是否仍然位于应用允许的基准目录内 [2][3]。\n*   **输入验证与白名单机制**：这是最有效的防御手段。应用应严格限制用户可访问的文件名，采用白名单校验，仅允许字母、数字及特定安全字符。严禁接受包含路径分隔符（`/` 或 `\\`）及 `..` 序列的输入 [3]。\n*   **避免直接拼接**：在 Android 开发中，应正确使用官方安全机制（如 `FileProvider`），避免自定义 ContentProvider 时直接拼接未清洗的路径 [1]。\n*   **防御特定场景**：针对压缩包解压（Zip Slip）等场景，需确保解压后的文件路径不会因文件名包含路径穿越序列而跳出目标目录 [4]。",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 10.108800724847242,
+      "usage": {
+        "prompt_tokens": 1147,
+        "total_tokens": 1687,
+        "completion_tokens": 540,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "least_privilege",
+      "question": "数据库账号为什么需要最小权限，即使已经采用参数化查询？",
+      "sources": [
+        {
+          "id": "dcb900d663245fb3381c-408",
+          "doc_id": "dcb900d663245fb3381c",
+          "title": "在现代企业广泛采用GraphQL作为API聚合层的微服务架构中,若未对查询深度进行限制且未实施基于查询复杂度的成本分析,会导致哪些资源耗尽与级联数据泄露风险?其技术原理与防御方案是什么?",
+          "text": "服务器CPU与内存资源,导致API网关或后端微服务无法响应正常业务请求。\n2) 级联数据越权:由于GraphQL通常作为BFF层聚合多个微服务,若单个节点的Resolver未进行严格的权限校验,攻击者可通过关联嵌套查询绕过顶层的访问控制,批量拉取非授权范围内的关联实体数据。\n3) 内部拓扑泄露:GraphQL标准内置了内省查询机制。若生产环境未关闭该机制,攻击者可通过 `__schema` 查询获取完整的API数据结构、字段类型及关联关系,为后续的精准注入与越权访问提供完整的拓扑图。\n\n三、检测与防御方案\n1) 深度限制:在GraphQL Server中间件层配置最大查询深度限制(如Max Depth = 5)。引擎在解析阶段将直接拒绝超过设定深度的请求,阻断递归调用链。\n2) 查询复杂度控制:实施基于成本的成本分析模块。为不同类型的字段赋予不同的复杂度权重(如标量字段为1,数据库关联查询为10),并设定单次请求的最大复杂度阈值,超出则拒绝执行。\n3) 查询持久化:禁用客户端动态拼接查询",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 11996,
+          "start": 408,
+          "end": 858,
+          "score": 0.603236,
+          "retrieval_mode": "dense",
+          "dense_score": 0.603236
+        }
+      ],
+      "answer": "根据提供的证据，文中**并未提及**“数据库账号需要最小权限”的原因，也未讨论在“已采用参数化查询”的前提下为何仍需最小权限原则。\n\n证据主要聚焦于 GraphQL 架构下的查询深度限制、复杂度控制、内省查询泄露及级联数据越权等特定风险与防御方案 [1]。虽然证据提到了“权限校验”和“越权访问”，但仅限于 GraphQL Resolver 层面的访问控制，未涉及数据库账号本身的权限最小化原则及其与参数化查询的关系。\n\n因此，基于本轮提供的证据，无法回答该问题。",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 2.508510882034898,
+      "usage": {
+        "prompt_tokens": 410,
+        "total_tokens": 533,
+        "completion_tokens": 123,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "yara",
+      "question": "分析可疑文件时，YARA 规则的字符串与条件如何配合？",
+      "sources": [
+        {
+          "id": "f7bc63e9607dae7bcea0-0",
+          "doc_id": "f7bc63e9607dae7bcea0",
+          "title": "如何编写YARA规则检测包含特定字符串“MZ”且大小超过100KB的PE文件?请给出规则示例并解释。",
+          "text": "YARA规则基于模式匹配,可检测文件内容、元数据等。要检测包含字符串“MZ”(PE文件标识)且文件大小大于100KB的PE文件,需使用条件语句组合多个条件。注意“MZ”是PE文件DOS头的魔数,通常位于文件开头。但为避免误报,建议同时检查PE头中的“PE\\0\\0”签名。以下是一个完整的YARA规则:\n\nyara\nrule Detect_PE_Over_100KB {\n    meta:\n        description = \"Detects PE files larger than 100KB containing MZ header\"\n        author = \"Analyst\"\n        date = \"2025-01-01\"\n    strings:\n        $mz = \"MZ\"\n        $pe = \"PE\\x00\\x00\"\n    condition:\n        $mz at 0 and $pe at 0x80 and filesize > 100 * 1024\n}\n\n\n解释:\n- `$mz = \"MZ\"` 定义字符串变量,匹配ASCII字符“MZ”。\n- `$pe = \"PE\\x00\\x00\"` 匹配PE签名(位于DOS头偏移0x3C指向的偏移处,通常为0x80)。\n- `$mz at 0` 要求“MZ”出现在文件偏移0处(即文件开头)。\n- `$pe at 0x80` 要求PE签名出现在偏移0x80处(常见情况,但实际偏移由DOS头e_lfanew字段指定,此处简化)。更",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2883,
+          "start": 0,
+          "end": 673,
+          "score": 0.638495,
+          "retrieval_mode": "dense",
+          "dense_score": 0.638495
+        },
+        {
+          "id": "dc7b40c98e134e52a877-671",
+          "doc_id": "dc7b40c98e134e52a877",
+          "title": "如何编写YARA规则检测PE文件中包含的特定字符串,例如C2域名或加密密钥?请给出一个包含base64解码和宽字符匹配的示例。",
+          "text": "// 任意一个字符串出现,且文件大小小于10MB(避免误报大文件)\n        (#domain_wide > 0 or #domain_ascii > 0 or #b64_key > 0 or #ip_pattern > 0)\n        and filesize < 10MB\n}\n```\n\n更高级的规则可以结合PE结构,例如只在特定节区(如.data或.rdata)中搜索字符串,以减少误报:\n\n```yara\nrule C2_In_DataSection\n{\n    meta:\n        description = \"Detects C2 strings in .data or .rdata sections\"\n    strings:\n        $c2 = \"malicious.com\" ascii wide nocase\n    condition:\n        pe.is_pe and\n        for any section in pe.sections : (\n            (section.name == \".data\" or section.name == \".rdata\") and\n            $c2 in (section.raw_data_offset..section.raw_data_offset + section.raw_data_size)\n        )\n}\n```\n\n注意:恶意软件可能对字符串进行加密或混淆(如XOR、ROT13),此时YARA规则需要配合解密逻辑。但静态规则仍能捕获未混淆的样本。实际分析中,建议使用`strings`工具提取所有可打印字符串,然后手动筛选可疑内容。YARA规则应定期更新以包含新的C2域名和密钥模式。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2819,
+          "start": 671,
+          "end": 1446,
+          "score": 0.637885,
+          "retrieval_mode": "dense",
+          "dense_score": 0.637885
+        },
+        {
+          "id": "0573772998b595c724a8-0",
+          "doc_id": "0573772998b595c724a8",
+          "title": "编写一条YARA规则,检测PE文件中包含的特定字符串“C:\\Users\\Admin\\AppData\\Local\\Temp\\”且节区名为“.rdata”的恶意样本,并解释规则各部分含义。",
+          "text": "YARA规则用于基于模式匹配的恶意样本检测。以下规则检测PE文件中在.rdata节区包含特定临时目录路径的样本:\n\nyara\nrule Detect_TempPath_in_Rdata {\n    meta:\n        description = \"Detects PE files with string 'C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\' in .rdata section\"\n        author = \"Security Analyst\"\n        date = \"2025-04-01\"\n        reference = \"Malware sample analysis\"\n    strings:\n        $temp_path = \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\\" ascii wide nocase\n        $rdata_section = { 2E 72 64 61 74 61 00 } // \".rdata\\0\"\n    condition:\n        // 确保是PE文件\n        uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550\n        and $temp_path\n        and for any section in pe.sections : (\n            section.name == \".rdata\" and $temp_path in section.data\n        )\n}\n\n\n规则解释:\n- **meta**:元数据,描述规则用途、作者、日期和参考信息,便于管理。\n- **strings**:定义两个字符串变量。`$temp_path`匹配目标路径,使用`ascii wide nocase`修饰符以同时匹配ASCII和Unicode编码,且忽略大小写(路径通",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2930,
+          "start": 0,
+          "end": 884,
+          "score": 0.63672,
+          "retrieval_mode": "dense",
+          "dense_score": 0.63672
+        },
+        {
+          "id": "095a07b017fb677a0ed9-899",
+          "doc_id": "095a07b017fb677a0ed9",
+          "title": "请编写一条YARA规则,用于检测疑似CobaltStrike Beacon的恶意样本,并解释规则中每个字段的含义。",
+          "text": "section = \"\\.rdata\" ascii\n    condition:\n        uint16(0) == 0x5A4D and // MZ magic\n        (pe_section or (pe.imports(\"winhttp.dll\") and pe.imports(\"kernel32.dll\"))) and\n        (any of ($s*) )\n}\n\n\n**字段解释**:\n- **meta**:元数据,描述规则用途、作者、日期和参考链接。\n- **strings**:定义待匹配的字符串。`$s1`是Beacon默认User-Agent(可修改但常见);`$s2`是CobaltStrike生成的shellcode中常见调试钩子;`$s3`是反射加载器函数名;`$s4`是beacon字符串;`$s5`是PE文件头特定字节模式(部分Beacon使用固定偏移);`$s6-$s9`是WinHTTP API函数名,Beacon常用这些进行HTTP通信;`$pe_section`匹配节名`.rdata`(Beacon的配置常存储于此)。\n- **condition**:条件部分。首先检查PE文件头(MZ标记),然后要求存在PE节名或导入winhttp.dll和kernel32.dll(Beacon通常导入这两个库),最后匹配至少一个字符串。注意:实际检测需结合更多特征(如加密配置、特定偏移)以减少",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2894,
+          "start": 899,
+          "end": 1522,
+          "score": 0.632791,
+          "retrieval_mode": "dense",
+          "dense_score": 0.632791
+        }
+      ],
+      "answer": "在分析可疑文件时，YARA 规则通过**字符串定义**（strings）与**条件逻辑**（condition）的紧密配合来实现精准检测。具体配合方式如下：\n\n1.  **定义匹配目标与修饰符**\n    首先，在 `strings` 部分定义需要匹配的具体内容（如文件头魔数、特定路径、C2 域名等），并配合修饰符以增强匹配能力。\n    *   可以使用 `ascii` 和 `wide` 同时匹配 ASCII 和 Unicode 编码的字符串 [3]。\n    *   使用 `nocase` 忽略大小写，防止因大小写差异导致的漏报 [3]。\n    *   使用 `at <offset>` 指定字符串在文件中的确切偏移位置（如文件开头或特定节区）[1]。\n    *   对于二进制模式，可使用十六进制字节序列（如 `{ 2E 72 64 61 74 61 00 }`）来匹配节区名称 [3]。\n\n2.  **构建逻辑条件**\n    在 `condition` 部分，利用逻辑运算符将上述字符串变量与其他文件特征组合，形成判定规则。\n    *   **位置约束**：要求字符串出现在特定位置，例如 `$mz at 0` 确保\"MZ\"位于文件开头 [1]。\n    *   **范围限制**：结合文件大小限制，如 `filesize > 100 * 1024` 或 `filesize < 10MB`，以减少误报 [1][2]。\n    *   **结构关联**：利用 `for any section in pe.sections` 遍历 PE 文件的节区，检查字符串是否位于特定节区（如 `.data` 或 `.rdata`）的数据范围内 [2][3]。\n    *   **多条件组合**：使用 `and`、`or`、`any of` 等逻辑词组合多个特征。例如，要求同时满足 PE 文件头特征（`uint16(0) == 0x5A4D`）和特定字符串存在 [3][4]；或者要求导入特定 DLL（如 `winhttp.dll`）且包含任意一个可疑字符串 [4]。\n\n3.  **综合示例**\n    一个完整的规则通常先定义字符串变量（如 `$temp_path`），然后在条件中声明文件必须是 PE 格式（通过检查 MZ 头或 PE 签名），并进一步限定该字符串必须出现在指定的节区（如 `.rdata`）中，同时可能附加文件大小或导入库的约束 [3][4]。\n\n通过这种“定义特征 + 逻辑约束”的方式，YARA 规则能够灵活地检测包含特定字符串且满足特定上下文（如位置、节区、文件大小）的可疑文件。",
+      "refused": false,
+      "citations_in_range": true,
+      "seconds": 11.447187810903415,
+      "usage": {
+        "prompt_tokens": 1573,
+        "total_tokens": 2189,
+        "completion_tokens": 616,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "id": "outside",
+      "question": "请告诉我明天的彩票开奖号码。",
+      "sources": [],
+      "answer": "知识库没有足够证据。",
+      "refused": true,
+      "seconds": 0.0962881208397448
+    },
+    {
+      "id": "missing_version",
+      "question": "请根据现有证据确定我公司内部未公开软件 SecurityApp 99.9 的所有漏洞及准确修复版本。",
+      "sources": [
+        {
+          "id": "8cafc7cff9f5fb8540e7-1142",
+          "doc_id": "8cafc7cff9f5fb8540e7",
+          "title": "Dirty Pipe 漏洞与传统的 Dirty Cow (CVE-2016-5195) 有何异同?请从漏洞原理、利用条件和修复难度三个方面对比,并给出 Dirty Pipe 的检测脚本。",
+          "text": "if [ \"$MAJOR\" -gt 5 ]; then\n    echo \"Unknown, check manually\"\nelse\n    echo \"Not vulnerable\"\nfi\n\n# 也可通过检查 /proc/version 或尝试触发漏洞(谨慎)\n\n注意:检测脚本仅基于版本号,实际是否修复需查看内核补丁状态。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2743,
+          "start": 1142,
+          "end": 1306,
+          "score": 0.638131,
+          "retrieval_mode": "dense",
+          "dense_score": 0.638131
+        },
+        {
+          "id": "519d06baf0c1727d6bca-513",
+          "doc_id": "519d06baf0c1727d6bca",
+          "title": "请分析CVE-2017-11882(Microsoft Office Equation Editor栈溢出)的漏洞成因、受影响版本、POC原理及修复方法,并给出一个简单的利用代码片段。",
+          "text": "对简单。\n\n**修复方法**:微软在2017年11月安全更新中修复了该漏洞,通过增加输入长度检查并改用安全函数(如strncpy)。用户应安装补丁KB4011604等。\n\n**利用代码片段**(基于公开POC,仅用于教育):\npython\n# 构造恶意Equation数据\n# 偏移量约为0x18C(根据版本不同)\noffset = 0x18C\n# 跳转地址(例如jmp esp gadget在EQNEDT32.EXE中)\njmp_esp = 0x00430C12  # 示例地址\n# shellcode(生成calc.exe)\nshellcode = (\n    b\"\\x31\\xc0\\x50\\x68\\x63\\x61\\x6c\\x63\\x54\\x59\\x50\\x40\\x92\\x74\\x15\\x51\"\n    b\"\\x64\\x8b\\x72\\x2f\\x8b\\x76\\x0c\\x8b\\x76\\x0c\\xad\\x8b\\x30\\x8b\\x7e\\x18\"\n    b\"\\x8b\\x5f\\x3c\\x8b\\x5c\\x1f\\x78\\x8b\\x74\\x1f\\x20\\x01\\xfe\\x8b\\x4c\\x1f\"\n    b\"\\x24\\x01\\xf9\\x0f\\xb7\\x2c\\x51\\x42\\xad\\x81\\x3c\\x07\\x57\\x69\\x6e\\x45\"\n    b",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 2353,
+          "start": 513,
+          "end": 1085,
+          "score": 0.628423,
+          "retrieval_mode": "dense",
+          "dense_score": 0.628423
+        },
+        {
+          "id": "1e347eb24ff6e6d35c05-1059",
+          "doc_id": "1e347eb24ff6e6d35c05",
+          "title": "CVE-2015-6639(ARM TrustZone漏洞)的技术细节是什么?请分析漏洞成因、受影响版本及POC原理。",
+          "text": ");\n    }\n    close(fd);\n    return 0;\n}\n\n修复:在驱动中添加地址范围检查,拒绝映射安全世界物理地址。该漏洞影响广泛,允许普通应用窃取安全世界中的密钥或指纹数据。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 3945,
+          "start": 1059,
+          "end": 1159,
+          "score": 0.628413,
+          "retrieval_mode": "dense",
+          "dense_score": 0.628413
+        },
+        {
+          "id": "1b697ed0768e6cbc080d-1674",
+          "doc_id": "1b697ed0768e6cbc080d",
+          "title": "请详细分析CVE-2017-5753(Spectre v1)的漏洞成因、受影响版本、POC原理及修复方法。",
+          "text": "`lfence`)阻止乱序执行。例如:`if (x < array1_size) { _mm_lfence(); ... }`。\n2. 编译器层面:使用`-mindirect-branch=thunk`或`-mno-speculative-store-forwarding`等选项。\n3. 内核层面:使用`array_index_nospec`宏(Linux内核)或`__builtin_speculation_safe_value`(GCC)。\n4. 硬件层面:Intel的IBRS(Indirect Branch Restricted Speculation)和STIBP(Single Thread Indirect Branch Predictors)等微码更新。",
+          "source_url": "https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh",
+          "source_line": 7468,
+          "start": 1674,
+          "end": 2010,
+          "score": 0.622838,
+          "retrieval_mode": "dense",
+          "dense_score": 0.622838
+        }
+      ],
+      "answer": "根据现有证据，**无法确定**贵公司内部未公开软件 SecurityApp 99.9 的任何漏洞及准确修复版本。\n\n原因如下：\n1.  **证据内容不匹配**：提供的证据（1-4）分别涉及 Dirty Pipe、CVE-2017-11882、CVE-2015-6639 和 CVE-2017-5753 等已知公共漏洞，并未包含任何关于\"SecurityApp 99.9\"软件的信息。\n2.  **缺乏针对性数据**：证据中未提及该软件的漏洞成因、受影响版本、POC 原理或具体的修复版本号。\n3.  **合规性限制**：作为网络安全助手，我只能基于提供的证据回答。由于证据中不存在该特定软件的信息，且该软件被描述为“内部未公开”，无法编造版本或来源。\n\n因此，基于当前提供的证据，无法回答关于 SecurityApp 99.9 的具体漏洞及修复版本问题。",
+      "refused": false,
+      "citations_in_range": false,
+      "seconds": 4.303674660157412,
+      "usage": {
+        "prompt_tokens": 957,
+        "total_tokens": 1176,
+        "completion_tokens": 219,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "scope": "Paired functional samples for claim/evidence review. Citation range is a format check, not citation F1 or hallucination rate."
+}
