@@ -1,0 +1,13 @@
+{
+  "documents": 17405,
+  "chunks": 51870,
+  "dimensions": 512,
+  "method": "bge dense cosine",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "pooling": "CLS, L2 normalized",
+  "chunk_tokens": 384,
+  "overlap_tokens": 64,
+  "title_tokens_max": 96,
+  "corpus_split": "train",
+  "build_seconds": 41.09
+}

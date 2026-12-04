@@ -1,5 +1,5 @@
 """Keep the app unready until one real generation has warmed inference kernels."""
-import argparse,json,time,urllib.request
+import argparse,json,time,urllib.request,os,os
 from pathlib import Path
 
 def main():
@@ -10,11 +10,11 @@ def main():
     for _ in range(360):
         try:
             with urllib.request.urlopen('http://127.0.0.1:8000/v1/models',timeout=2) as response:
-                assert any(m['id']=='Qwen/Qwen3.5-9B' for m in json.load(response)['data'])
+                assert any(m['id']==os.getenv('LLM_MODEL','Qwen/Qwen3.5-9B') for m in json.load(response)['data'])
             break
         except Exception:time.sleep(1)
     else:raise RuntimeError('Model readiness timeout; warmup flag retained')
-    payload={'model':'Qwen/Qwen3.5-9B','messages':[
+    payload={'model':os.getenv('LLM_MODEL','Qwen/Qwen3.5-9B'),'messages':[
         {'role':'system','content':'你是网络安全知识助手，使用中文。'},
         {'role':'user','content':('背景资料：参数化查询将 SQL 结构与参数值分离。数据库账户应使用最小权限。\n'*12)+
             '请解释参数化查询和数据库最小权限之间的关系。'}],

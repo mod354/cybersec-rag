@@ -1,0 +1,26 @@
+{
+  "inputs-dense.jsonl": {
+    "target": "data/evaluation/qa/inputs-dense.jsonl",
+    "sha256": "1ee523d4a66ada3665bd2172d5cea02072157d791521d66a10b375019a308576",
+    "bytes": 30386757,
+    "compressed_bytes": 5698528
+  },
+  "references.jsonl": {
+    "target": "data/evaluation/qa/references.jsonl",
+    "sha256": "700cbd70502e7cce15ab99fe098d228aafa310c5643148a0879620e1401c3307",
+    "bytes": 6257046,
+    "compressed_bytes": 2303953
+  },
+  "answers.jsonl": {
+    "target": "output/study/01-dense-base/answers.jsonl",
+    "sha256": "216e60e0d8d87af76bb02afb0df7241f44a127310712146be40b53f8d04f8a14",
+    "bytes": 10524093,
+    "compressed_bytes": 3622253
+  },
+  "protocol.json": {
+    "target": "data/evaluation/qa/protocol.json",
+    "sha256": "995fb6d0645c5b0416797885f77b4b8cbe48ff59a6fa7ccb80630ceb44c5c62d",
+    "bytes": 1467,
+    "compressed_bytes": 806
+  }
+}

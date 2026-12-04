@@ -1,0 +1,11 @@
+{
+  "raw": 21799,
+  "dev": 2171,
+  "train": 17405,
+  "test": 2218,
+  "duplicate_question": 5,
+  "retained": 21794,
+  "source_sha256": "12e733da9b66b5ea5d73bad45d239a8c07e9ac2c85863f2ad8e99bf06a08ba2b",
+  "split_method": "sha256(NFKC + whitespace-normalized question) mod 100; 80/10/10",
+  "limitation": "Exact question deduplication only; semantic near-duplicates require further audit."
+}

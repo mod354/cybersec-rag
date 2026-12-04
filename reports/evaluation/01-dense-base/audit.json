@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "question_count": 2218,
+  "all_rouge_recomputed": true,
+  "maximum_score_difference": 0.0,
+  "unique_ids_and_test_coverage": true,
+  "split_ids_disjoint": true,
+  "normalized_questions_disjoint": true,
+  "index_train_only": true,
+  "indexed_train_documents": 17405,
+  "index_chunks": 51870,
+  "reference_answers_not_added_to_messages": true,
+  "all_messages_reconstructed_from_question_and_train_evidence": true,
+  "raw_answers_sha256": "216e60e0d8d87af76bb02afb0df7241f44a127310712146be40b53f8d04f8a14",
+  "frozen_hashes_match": true,
+  "aggregate_counts_verified": true,
+  "original_snapshot_integrity": true,
+  "runtime_source_matches_snapshot": true,
+  "python": "3.12.3",
+  "seconds": 534.9981540441513,
+  "scope": "Archived evaluation evidence; deployment packaging is checked separately."
+}

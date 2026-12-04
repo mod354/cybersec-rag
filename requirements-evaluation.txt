@@ -1,0 +1,2 @@
+jieba==0.42.1
+rouge-chinese==1.0.3

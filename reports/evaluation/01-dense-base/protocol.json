@@ -1,0 +1,17 @@
+{
+  "group": "01-dense-base",
+  "mode": "dense",
+  "model": "Qwen/Qwen3.5-9B",
+  "model_identity": "d487f7a41c5d39fa6c5e99864f4f2739afcd572ef4e75014ddec65c0042dca27",
+  "test_count": 2218,
+  "inputs_sha256": "1ee523d4a66ada3665bd2172d5cea02072157d791521d66a10b375019a308576",
+  "references_sha256": "700cbd70502e7cce15ab99fe098d228aafa310c5643148a0879620e1401c3307",
+  "protocol_sha256": "995fb6d0645c5b0416797885f77b4b8cbe48ff59a6fa7ccb80630ceb44c5c62d",
+  "temperature": 0,
+  "seed": 42,
+  "max_output_tokens": 4096,
+  "workers": 4,
+  "thinking": false,
+  "reference_answers_in_prompt": false,
+  "scoring": "Jieba 0.42.1 + rouge-chinese 1.0.3, per-question macro mean; normalize Markdown/prose citations equally"
+}

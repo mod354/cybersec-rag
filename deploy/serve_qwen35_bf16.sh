@@ -19,23 +19,23 @@ python deploy/warmup_model.py --flag "$warmup_flag" --report "$log_dir/warmup.js
 warmup_pid=$!
 trap 'kill "$monitor_pid" "$warmup_pid" 2>/dev/null || true' EXIT
 args=(serve "${MODEL_PATH:-Qwen/Qwen3.5-9B}"
-  --served-model-name Qwen/Qwen3.5-9B
+  --served-model-name "${LLM_MODEL:-Qwen/Qwen3.5-9B}"
   --revision "${MODEL_REVISION:-main}"
   --host 127.0.0.1 --port 8000
   --dtype bfloat16
   --language-model-only
-  --max-model-len 8192
-  --max-num-seqs 1
-  --max-num-batched-tokens 2048
+  --max-model-len "${LLM_CONTEXT_TOKENS:-34816}"
+  --max-num-seqs 4
+  --max-num-batched-tokens 4096
   --enable-chunked-prefill
   --gpu-memory-utilization 0.90
   --generation-config vllm
   --reasoning-parser qwen3)
-# Same BF16 model, no torch.compile; capture only single-sequence decode.
+# Same BF16 model, no torch.compile; capture decode batches of one, two and four.
 if [[ "${INFERENCE_PROFILE:-cuda_graph}" == "eager" ]]; then
   args+=(--enforce-eager)
 elif [[ "${INFERENCE_PROFILE:-cuda_graph}" == "cuda_graph" ]]; then
-  args+=(--compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1]}')
+  args+=(--compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4]}')
 else
   echo 'INFERENCE_PROFILE must be cuda_graph or eager' >&2; exit 1
 fi

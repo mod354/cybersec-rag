@@ -1,85 +1,124 @@
-# 知安 · 网络安全 RAG 问答系统
+# 基于 Qwen3.5 的中文网络安全 RAG 问答系统
 
-中文网络安全问答 Demo，支持流式回答、停止生成、多轮对话、检索原文引用、证据不足拒答和对话历史预算控制。**模型、知识库、检索与问答后端均部署在 AutoDL，本地通过浏览器和 SSH 隧道访问。**
+本项目将中文网络安全知识检索、Qwen3.5-9B 回答生成与引用原文整合为网页问答服务。当前发布版本为迭代1：使用 BGE 语义检索构建可追溯的问答基线，支持多轮追问、流式输出、停止生成和来源抽屉。
 
-## 当前已运行
+![问答界面](docs/images/ui/chat.png)
 
-| 组件 | 当前配置 |
+## 实验结果
+
+知识库覆盖全部 17,405 条训练 QA，共 51,870 个分块。独立测试集保留全部 2,218 道原始问题与参考答案，生成前冻结问题、检索证据和提示词。
+
+| 方案 | 测试题数 | ROUGE-1 F1 | ROUGE-2 F1 | ROUGE-L F1 |
+| --- | ---: | ---: | ---: | ---: |
+| BGE-RAG＋Qwen3.5-9B | 2,218 | 41.17 | 10.19 | 16.54 |
+
+ROUGE 采用 Jieba 分词与 ROUGE-Chinese，逐题计算后取宏平均，按 0–100 展示，衡量生成文本与参考答案的一致性。1,907 题通过引用编号检查；该检查验证编号存在且有效。2 题在检索后没有达到门限的证据，直接返回提示，计入全部测试题。
+
+![回答质量基线](docs/images/results/iteration-01-quality.png)
+
+## 环境与配置
+
+模型服务在 AutoDL 单张 RTX 4090 24GB 上运行，使用 vLLM 0.17.1、PyTorch 2.10.0；BGE 在 CPU 上处理查询。FastAPI 提供网页及流式问答接口，本地通过 SSH 隧道访问。
+
+| 配置 | 取值 |
 | --- | --- |
-| 生成模型 | 官方 Qwen3.5-9B 原始 BF16，未量化 |
-| 推理加速 | 单序列 CUDA Graph 解码，启动时真实生成预热 |
-| GPU | RTX 4090 24GB，8k 总上下文，并发 1 |
-| 语义检索 | BAAI/bge-small-zh-v1.5，512 维，CPU 查询编码 |
-| 知识库 | 17,405 条 QA，51,870 个 token 分块，持久化稠密向量索引 |
-| 服务 | 云端模型 8000、编码器 8001、问答 API 与界面 8080，均绑定回环地址 |
+| 生成模型 | Qwen/Qwen3.5-9B |
+| 编码模型 | BAAI/bge-small-zh-v1.5，512 维 |
+| 检索 | 余弦相似度、按来源文档去重、Top-5、门限 0.57 |
+| 分块 | 答案 384 tokens，重叠 64 tokens，标题最多 96 tokens |
+| 模型上下文容量 | 34,816 tokens |
+| QA 评测输入／输出预算 | 4,096／4,096 tokens |
+| QA 评测生成 | temperature=0，seed=42，关闭思考，四路并发 |
 
-完成部署并建立 SSH 隧道后，在浏览器访问 [http://127.0.0.1:8080](http://127.0.0.1:8080)。
+模型服务的上下文容量与本次普通 QA 评测的输入预算分别配置。依赖与运行条件记录在 `model-stack.json`；原模型权重指纹保存在 `reports/evaluation/model-provenance.json`。
 
-```mermaid
-flowchart LR
-  Browser[本地浏览器] --> Tunnel[SSH 隧道]
-  Tunnel --> API[AutoDL FastAPI]
-  API --> Encoder[BGE CPU 编码]
-  Encoder --> Index[服务器向量索引]
-  Index --> API
-  API --> LLM[Qwen3.5-9B BF16 / 4090]
-  LLM --> API
-```
+## 安装与数据准备
 
-## 项目结构
-
-```text
-cybersec-rag/
-├── app/                    # 问答 API、检索与查询编码服务
-├── web/                    # 对话页面、样式与流式交互
-├── scripts/                # 数据处理、索引构建与实验验证
-├── deploy/                 # 环境安装、模型启动与预热脚本
-├── docs/                   # 迭代报告
-├── reports/                # 运行截图、数据审计与实验记录
-├── data/                   # 运行时数据与索引，不随仓库提交
-├── environment.yml         # Anaconda 开发环境
-├── requirements.txt        # 后端依赖
-├── requirements-dev.txt    # 开发与验证依赖
-├── model-stack.json        # 模型版本与推理配置
-└── .env.example            # 服务连接与检索参数示例
-```
-
-模型权重和独立运行环境位于仓库外；生成的数据和索引保存在 `data/` 中。
-
-## 服务重启
-
-完成云端环境、模型与索引准备后，在仓库根目录执行：
+以下命令在 Linux GPU 环境的仓库根目录执行。安装脚本以 Python 3.12 创建独立推理和后端环境；两类依赖分别管理。本地开发也可使用 `conda env create -f environment.yml`。
 
 ```bash
-python deploy/start_cloud.py
+bash deploy/install_inference.sh
+bash deploy/install_backend.sh
+API_PY="$(dirname "$PWD")/envs/cybersec-api/bin/python"
+INFER_PY="$(dirname "$PWD")/envs/cybersec-infer/bin/python"
+
+"$API_PY" -m scripts.download_assets
+"$API_PY" -m scripts.prepare_data --source data/raw/train.jsonl
+"$INFER_PY" -m scripts.build_dense_index
 ```
 
-该脚本保留现有监听端口；初次启动后查看 `reports/deployment/*-launcher.log` 确认就绪。
+数据来自 [cybersec-qa-dataset-zh](https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh)。原始 21,799 条记录经规范化问题去重保留 21,794 条，按问题哈希划分为训练 17,405、验证 2,171、测试 2,218 条。下载脚本核对原始文件 SHA256；知识库使用训练部分，验证与测试答案不进入索引。
 
-本地建立 SSH 转发：
+下载 Qwen3.5-9B 需要单独的下载环境。既有下载脚本通过 ModelScope 获取官方模型；下载后可核对四个权重分片的指纹。
 
 ```bash
-ssh -N -L 8080:127.0.0.1:8080 -p <实例端口> -i <本机私钥路径> root@<实例主机>
+python3 -m venv ../envs/cybersec-download
+../envs/cybersec-download/bin/python -m pip install modelscope
+../envs/cybersec-download/bin/python -m scripts.download_generation_model
+"$API_PY" -m scripts.model_identity
 ```
 
-## 复现与记录
+## 启动演示
 
-数据处理、索引构建和运行验证均有对应脚本，下面列出复现时需要使用的文件及其记录位置。
+```bash
+cp .env.example .env
+"$API_PY" -m deploy.start_cloud
+```
 
-- 原始资料 `data/raw`，清洗划分 `data/processed`，正式索引 `data/index-bge`。
-- `scripts/prepare_data.py` 清洗去重和分组划分；`scripts/build_dense_index.py` 构建 BGE 索引。
-- 生成模型下载脚本 `scripts/download_generation_model.py` 使用独立下载环境的 ModelScope。
-- `deploy/install_inference.sh` 和 `deploy/install_backend.sh` 记录已采用的云端安装方式。
-- 模型配置和 BGE revision/hash 在 `model-stack.json`；数据 SHA256 在数据审计中。
-- 界面验证开发依赖见 `requirements-dev.txt`；`scripts/smoke_browser.py` 执行真实浏览器问答测试。
-- 数据、模型缓存和 `.env` 不纳入 Git。不要提交 SSH 私钥。
+启动器在回环地址启动模型（8000）、BGE 编码器（8001）和网页后端（8080）。模型完成预热、编码器和知识库就绪后，网页显示“可以提问”。已有端口监听不会被启动器覆盖；启动日志保存在 `reports/deployment/`。
 
-## 迭代报告
+在本地终端建立隧道，将端口、用户和地址替换为自己的 SSH 连接信息：
 
-当前已完成基础 RAG 问答链路、AutoDL 模型部署、流式对话和原文引用交互。这一阶段的实现过程与运行结果整理在以下报告中：
+```bash
+ssh -p <SSH端口> -L 8080:127.0.0.1:8080 <用户>@<服务器地址>
+```
 
-[迭代1：基础 RAG 系统搭建与交互优化](docs/iteration-report.md)
+浏览器打开 `http://127.0.0.1:8080`。界面支持 Markdown 和代码，点击引用编号可打开来源原文。回答完成后检查引用编号；资料不足时显示补充信息提示。
 
-报告按运行环境、依赖安装、数据与模型、文件作用、RAG 数据流和启动方式展开，并记录部署与交互优化中遇到的问题及解决方法。文中附有实际运行截图、推理加速结果和曲线分析，便于结合代码查看本阶段的实现效果。
+![来源抽屉](docs/images/ui/sources.png)
 
-基础联调已通过，完整质量基准尚未完成。当前相似度阈值为初始值 0.60，尚未完成开发集标定。引用编号校验不等同于逐句事实核验；公开 QA 资料可能存在概念错误。
+## 评测与复核
+
+仓库保存了本次 2,218 题的压缩评测输入、参考答案和原始输出，以及各文件的 SHA256。恢复和复核可离线进行，不调用模型：
+
+```bash
+"$API_PY" -m scripts.verify_iteration
+```
+
+如需重新计算逐题 ROUGE，安装评测依赖并执行：
+
+```bash
+"$API_PY" -m pip install -r requirements-evaluation.txt
+"$API_PY" -m scripts.verify_iteration --rescore
+```
+
+重新生成回答时，先启动模型和编码器。保留现有输出后，在一份新的运行目录中执行数据准备、索引构建与以下命令；四路并发由评测器控制。
+
+```bash
+"$API_PY" -m scripts.prepare_evaluation
+"$API_PY" -m scripts.model_identity
+"$API_PY" -m scripts.evaluate_answers --group 01-dense-base --mode dense --identity <上一步输出的identity>
+```
+
+评测器按题追加并保存进度，只允许在相同协议下断点续跑。网页的交互式采样参数与评测中的确定性参数分别设置，参考答案独立用于计分。
+
+## 目录与实现
+
+| 目录 | 内容 |
+| --- | --- |
+| `app/` | BGE 检索、证据提示词、引用检查及 SSE 问答接口 |
+| `web/` | 居中对话、左右角色布局、停止生成和来源抽屉 |
+| `scripts/` | 数据准备、索引构建、评测与结果复核 |
+| `deploy/` | 独立环境安装、模型预热与服务启动 |
+| `evaluation/` | ROUGE 计分及本阶段压缩评测记录 |
+| `reports/` | 数据审计、配置和基线结果 |
+| `docs/` | 迭代报告、结果图和界面截图 |
+
+本地模拟测试覆盖流式结束、异常中断、停止请求、证据不足和无效引用等路径：
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+数据处理和运行过程由脚本复现，数据文件、索引与模型权重按需下载或生成。完整的方法、问题处理与截图说明见[迭代1报告](docs/迭代1_[作业01-NLP]_SZ2616095_黄智文_网络安全RAG问答系统.md)。

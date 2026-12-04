@@ -39,5 +39,5 @@ with sync_playwright() as p:
  browser.close()
 report=dict(fragmented_utf8_and_sse=True,invalid_reference_draft_replaced=True,refused_answer_excluded_from_history=True,
  scope='Browser protocol fixtures only; no model-quality or latency claims')
-(root/'reports/performance/streaming-protocol.json').write_text(json.dumps(report,indent=2))
+(root/'reports/checks/streaming-protocol.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report))

@@ -3,8 +3,8 @@
     "id": "Qwen/Qwen3.5-9B",
     "precision": "bfloat16",
     "quantization": null,
-    "max_model_len": 8192,
-    "max_num_seqs": 1,
+    "max_model_len": 34816,
+    "max_num_seqs": 4,
     "vllm": "0.17.1",
     "torch": "2.10.0+cu128",
     "device": "RTX 4090 24GB",
@@ -12,8 +12,12 @@
     "compilation_mode": 0,
     "cudagraph_mode": "FULL_DECODE_ONLY",
     "cudagraph_capture_sizes": [
-      1
-    ]
+      1,
+      2,
+      4
+    ],
+    "max_output_tokens": 4096,
+    "max_num_batched_tokens": 4096
   },
   "embedding": {
     "id": "BAAI/bge-small-zh-v1.5",
@@ -23,15 +27,24 @@
     "query_device": "CPU",
     "dimensions": 512
   },
-  "reranker": {
-    "id": "BAAI/bge-reranker-base",
-    "state": "selected for second iteration; not loaded"
-  },
   "services": {
     "model": 8000,
     "encoder": 8001,
     "api": 8080,
     "bind": "127.0.0.1",
     "location": "AutoDL"
+  },
+  "retrieval": {
+    "mode": "dense",
+    "top_k": 5,
+    "minimum_dense_score": 0.57,
+    "threshold_selection": "Fixed before the independent evaluation"
+  },
+  "context_processing": {
+    "strategy": "query-focused windows for long sources",
+    "maximum_source_chars": 1800,
+    "window_chars": 420,
+    "source_numbering": "preserved",
+    "original_source_drawer": "complete retrieved passage"
   }
 }

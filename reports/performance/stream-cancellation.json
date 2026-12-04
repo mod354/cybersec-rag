@@ -1,8 +1,0 @@
-{
-  "client_disconnected_after_first_delta": true,
-  "active_requests_after_disconnect": [
-    0.0,
-    0.0
-  ],
-  "observed_release_seconds": 0.13617664203047752
-}
