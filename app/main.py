@@ -101,10 +101,10 @@ async def answer_events(request: ChatRequest):
     previous = next((t.content for t in reversed(request.history) if t.role == 'user'), '')
     query = (previous[:300] + '\n' if len(request.question) < 30 else '') + request.question
     try:
-        hits = await asyncio.to_thread(retriever.search, query, int(os.getenv('TOP_K', '5')))
+        hits = await asyncio.to_thread(retriever.search, query, int(os.getenv('TOP_K', str(getattr(retriever,'top_k',5)))))
     except (httpx.HTTPError, ValueError, KeyError):
         raise HTTPException(503, '检索服务暂不可用，请稍后重试。')
-    minimum = float(os.getenv('MIN_SCORE', '0.57'))
+    minimum = float(os.getenv('MIN_SCORE', str(getattr(retriever,'minimum_score',.12))))
     hits = [h for h in hits if h['score'] >= minimum]
     if not hits:
         yield dict(type='done', answer='当前知识库没有足够的相关证据，暂时无法可靠回答。请补充具体技术、产品或场景。',
@@ -129,7 +129,7 @@ async def answer_events(request: ChatRequest):
     async with gate:
         async with httpx.AsyncClient(timeout=float(os.getenv('LLM_TIMEOUT', '120')), trust_env=False) as client:
             output_tokens = int(os.getenv('LLM_MAX_OUTPUT_TOKENS', '4096'))
-            context_tokens = int(os.getenv('LLM_CONTEXT_TOKENS', '34816'))
+            context_tokens = int(os.getenv('LLM_CONTEXT_TOKENS', '8192'))
             while True:
                 token_response = await client.post(endpoint().removesuffix('/v1') + '/tokenize',
                     headers=headers(), json=dict(model=os.getenv('LLM_MODEL', 'Qwen/Qwen3.5-9B'),

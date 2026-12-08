@@ -1,0 +1,6 @@
+{
+  "model": "BAAI/bge-reranker-base",
+  "device": "cuda",
+  "precision": "float32",
+  "max_length": 512
+}

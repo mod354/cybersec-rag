@@ -22,5 +22,35 @@
     "sha256": "995fb6d0645c5b0416797885f77b4b8cbe48ff59a6fa7ccb80630ceb44c5c62d",
     "bytes": 1467,
     "compressed_bytes": 806
+  },
+  "inputs-hybrid.jsonl": {
+    "target": "data/evaluation/qa/inputs-hybrid.jsonl",
+    "sha256": "36011e74826ab4ec4e1dbe3816449bf1883f451b7a51a7125d2987adc5209ead",
+    "bytes": 32346623,
+    "compressed_bytes": 6040880
+  },
+  "inputs-bm25-rerank.jsonl": {
+    "target": "data/evaluation/qa/inputs-bm25-rerank.jsonl",
+    "sha256": "c74d3427bef458d41fc061f1af6aa98bfe06faedef6edb05355cebd2a15276a6",
+    "bytes": 35280580,
+    "compressed_bytes": 6494222
+  },
+  "answers-hybrid.jsonl": {
+    "target": "output/study/02-hybrid-base/answers.jsonl",
+    "sha256": "67e782bf5aeba994ee3d854a5ffc2c77aa24cf43a0e820072d1eac6e08f73274",
+    "bytes": 10904817,
+    "compressed_bytes": 3749974
+  },
+  "answers-bm25-rerank.jsonl": {
+    "target": "output/study/02-bm25-rerank-base/answers.jsonl",
+    "sha256": "5c1dd8c092de6452f616378082e5b08d68481adfeff56827b69d4b446a102a88",
+    "bytes": 11103141,
+    "compressed_bytes": 3848786
+  },
+  "protocol-bm25-rerank.json": {
+    "target": "data/evaluation/qa/protocol-bm25-rerank.json",
+    "sha256": "fed98be3ba4550328d0bfe6ac7d842ceb37d76b1be8ec0c3d7190df932254ba2",
+    "bytes": 1993,
+    "compressed_bytes": 1072
   }
 }

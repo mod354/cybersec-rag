@@ -1,4 +1,4 @@
-"""Resumable dense baseline evaluation; references never enter model messages."""
+"""Resumable, paired test evaluation; references never enter model messages."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
 import argparse,json,time,hashlib,statistics,os
@@ -14,16 +14,18 @@ def write(path,value):
     temporary.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8');temporary.replace(path)
 
 def evaluate(group,mode,model,identity,workers=4):
-    assert group == '01-dense-base' and mode == 'dense'
+    assert (group,mode) in [('01-dense-base','dense'),('02-hybrid-base','hybrid'),('02-bm25-rerank-base','bm25-rerank')]
     frozen=ROOT/'data/evaluation/qa';out=ROOT/'output/study'/group;out.mkdir(parents=True,exist_ok=True)
     reports=ROOT/'reports/evaluation'/group;reports.mkdir(parents=True,exist_ok=True)
     inputs_path=frozen/f'inputs-{mode}.jsonl'
     inputs=[json.loads(l) for l in inputs_path.read_text(encoding='utf-8').splitlines()]
     references={r['id']:r['reference'] for r in map(json.loads,(frozen/'references.jsonl').read_text(encoding='utf-8').splitlines())}
     assert len(inputs)==len(references)==2218 and {r['id'] for r in inputs}==set(references)
+    frozen_protocol=frozen/f'protocol-{mode}.json'
+    if not frozen_protocol.exists():frozen_protocol=frozen/'protocol.json'
     protocol={'group':group,'mode':mode,'model':model,'model_identity':identity,'test_count':2218,
         'inputs_sha256':digest(inputs_path),'references_sha256':digest(frozen/'references.jsonl'),
-        'protocol_sha256':digest(frozen/'protocol.json'),'temperature':0,'seed':42,'max_output_tokens':4096,
+        'protocol_sha256':digest(frozen_protocol),'temperature':0,'seed':42,'max_output_tokens':4096,
         'workers':workers,'thinking':False,'reference_answers_in_prompt':False,
         'scoring':'Jieba 0.42.1 + rouge-chinese 1.0.3, per-question macro mean; normalize Markdown/prose citations equally'}
     protocol_path=out/'protocol.json'
@@ -94,6 +96,6 @@ def evaluate(group,mode,model,identity,workers=4):
     print(json.dumps(summary,ensure_ascii=False),flush=True);return summary
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--group',required=True);p.add_argument('--mode',choices=['dense'],required=True)
+    p=argparse.ArgumentParser();p.add_argument('--group',required=True);p.add_argument('--mode',choices=['dense','hybrid','bm25-rerank'],required=True)
     p.add_argument('--model',default='Qwen/Qwen3.5-9B');p.add_argument('--identity',required=True);args=p.parse_args()
     evaluate(args.group,args.mode,args.model,args.identity)

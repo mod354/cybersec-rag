@@ -1,0 +1,15 @@
+{
+  "files": {
+    "data/evaluation/retrieval/source-anchored/questions.jsonl": "9a4e755ff66ea263b1582386ff57acab477de02b88e71b20c28a1599628b4f97",
+    "data/evaluation/retrieval/source-anchored/sources.jsonl": "e3a4f22303fc6042c07d8f8eb9a9d4b0ad24a4f9549dc3317406941dd5033c75",
+    "data/evaluation/retrieval/source-anchored/colloquial-questions.jsonl": "830cc490f28675496b4dc8a0e0bd1a08867e0e776c72f65d073e330455a4ee4f",
+    "data/evaluation/retrieval/source-anchored/colloquial-unresolved.jsonl": "d6e91569b4294ae56da004edc804e7dc74071ff40510a6dd6fd9c0f16c0472df",
+    "data/evaluation/retrieval/source-anchored/protocol.json": "38c76e68ba9c040b0a4262a71ac8aaf5432190f11a625af319ffc7f9800b08b6",
+    "data/evaluation/retrieval/source-anchored/query-style-protocol.json": "5469dd0cc2d659f3f578191b32f5d40b8b05798a84fe28a6c1dea3b63375ee44",
+    "reports/evaluation/retrieval/comparison-rankings.jsonl": "331bdfa59ab2969a90d0d1c642bf0dd09a5d07e99a72046ad39f3c5257460658",
+    "reports/evaluation/retrieval/bm25-rerank-rankings.jsonl": "d5d7652eb12b061f46fbb5a569f538b2d3fa63895b7ac9ae28759eabe60e7b04",
+    "reports/evaluation/retrieval/colloquial-rankings.jsonl": "ab6fe6e78d1e7a06f7236bc9f45e82c9cb28831f368dfa85d61dfd39caf461e5",
+    "reports/evaluation/retrieval/semantic-pair-reviews.jsonl": "265177922e2c3f3fd42216d0e77b010202a5d1feae1fd13774850e3e39f764c0"
+  },
+  "archive_sha256": "c1aa4be92b4292ee4c4d55822141879d93a6a70e2e564b1a7d84098124edbad8"
+}

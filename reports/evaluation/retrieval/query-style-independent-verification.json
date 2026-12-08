@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "eligible_source_pairs": 482,
+  "queries": 964,
+  "raw_rankings_recomputed": true,
+  "professional_raw_ranking_sha256": "331bdfa59ab2969a90d0d1c642bf0dd09a5d07e99a72046ad39f3c5257460658",
+  "professional_raw_questions_sha256": "9a4e755ff66ea263b1582386ff57acab477de02b88e71b20c28a1599628b4f97",
+  "reviewed_summary_sha256": "be0fdf3085311d68809f32422cd28147e0fbc54e85b58e7cfc4c2071bf968a2d"
+}

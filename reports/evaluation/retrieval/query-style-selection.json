@@ -1,0 +1,17 @@
+{
+  "mode": "bm25_rerank",
+  "rule": "Observed highest target-source Recall@5, then MRR@10, on equal-weight professional and colloquial groups",
+  "source_pairs": 482,
+  "queries": 964,
+  "summary_sha256": "be0fdf3085311d68809f32422cd28147e0fbc54e85b58e7cfc4c2071bf968a2d",
+  "professional_best": [
+    "bm25"
+  ],
+  "colloquial_best": [
+    "bm25_rerank"
+  ],
+  "answer_quality_evaluation_pending": false,
+  "production_configuration_changed": true,
+  "human_gold_labels": false,
+  "pr_created": false
+}

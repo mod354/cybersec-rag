@@ -32,13 +32,24 @@
     "encoder": 8001,
     "api": 8080,
     "bind": "127.0.0.1",
-    "location": "AutoDL"
+    "location": "AutoDL",
+    "reranker": 8002
   },
   "retrieval": {
-    "mode": "dense",
+    "mode": "bm25_rerank",
     "top_k": 5,
+    "candidates_per_route": 24,
+    "rrf_constant": 60,
     "minimum_dense_score": 0.57,
-    "threshold_selection": "Fixed before the independent evaluation"
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "tokenizer": "CJK characters+bigrams and technical identifiers"
+    },
+    "threshold_selection": "Top5 after BM25 top24 and BGE reranking; no dense-score gate",
+    "minimum_score": null,
+    "reranker": "BAAI/bge-reranker-base",
+    "selection_evidence": "reports/evaluation/retrieval/query-style-reviewed-summary.json"
   },
   "context_processing": {
     "strategy": "query-focused windows for long sources",
@@ -46,5 +57,12 @@
     "window_chars": 420,
     "source_numbering": "preserved",
     "original_source_drawer": "complete retrieved passage"
+  },
+  "reranker": {
+    "id": "BAAI/bge-reranker-base",
+    "weights_sha256": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd",
+    "production_device": "CPU",
+    "evaluation_device": "CUDA float32, isolated from generation",
+    "max_length": 512
   }
 }

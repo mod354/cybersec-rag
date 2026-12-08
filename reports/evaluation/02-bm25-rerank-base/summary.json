@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "cases": 2218,
+  "protocol": {
+    "group": "02-bm25-rerank-base",
+    "mode": "bm25-rerank",
+    "model": "Qwen/Qwen3.5-9B",
+    "model_identity": "d487f7a41c5d39fa6c5e99864f4f2739afcd572ef4e75014ddec65c0042dca27",
+    "test_count": 2218,
+    "inputs_sha256": "c74d3427bef458d41fc061f1af6aa98bfe06faedef6edb05355cebd2a15276a6",
+    "references_sha256": "700cbd70502e7cce15ab99fe098d228aafa310c5643148a0879620e1401c3307",
+    "protocol_sha256": "fed98be3ba4550328d0bfe6ac7d842ceb37d76b1be8ec0c3d7190df932254ba2",
+    "temperature": 0,
+    "seed": 42,
+    "max_output_tokens": 4096,
+    "workers": 4,
+    "thinking": false,
+    "reference_answers_in_prompt": false,
+    "scoring": "Jieba 0.42.1 + rouge-chinese 1.0.3, per-question macro mean; normalize Markdown/prose citations equally"
+  },
+  "raw_answers_sha256": "5c1dd8c092de6452f616378082e5b08d68481adfeff56827b69d4b446a102a88",
+  "rouge": {
+    "rouge-1": {
+      "p": 0.3811040266499899,
+      "r": 0.5089287839009929,
+      "f": 0.42447782127122385
+    },
+    "rouge-2": {
+      "p": 0.09271313820865769,
+      "r": 0.14210718628698724,
+      "f": 0.10782971638973521
+    },
+    "rouge-l": {
+      "p": 0.14761193633846945,
+      "r": 0.22569481921011816,
+      "f": 0.16984260966383236
+    }
+  },
+  "citation_gate_pass": 2016,
+  "model_refusals": 142,
+  "evidence_gated": 0,
+  "output_limit_count": 3,
+  "actual_model_calls": 2218,
+  "untrusted_marker_emitted": 0,
+  "output_tokens": 2392150,
+  "latency_seconds_median": 22.24533122347202,
+  "scope": "Textual reference agreement and citation format; not expert factual accuracy. All 2218 questions remain in denominator."
+}

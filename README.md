@@ -1,6 +1,6 @@
 # 基于 Qwen3.5 的中文网络安全 RAG 问答系统
 
-本项目将中文网络安全知识检索、Qwen3.5-9B 回答生成与引用原文整合为网页问答服务。当前发布版本为迭代1：使用 BGE 语义检索构建可追溯的问答基线，支持多轮追问、流式输出、停止生成和来源抽屉。
+本项目将中文网络安全知识检索、Qwen3.5-9B 回答生成与引用原文整合为网页问答服务。当前发布版本为迭代2：在同一知识库和生成模型上比较五种检索方案，默认使用 BM25 召回＋BGE 重排，支持多轮追问、流式输出、停止生成和来源抽屉。
 
 ![问答界面](docs/images/ui/chat.png)
 
@@ -10,11 +10,13 @@
 
 | 方案 | 测试题数 | ROUGE-1 F1 | ROUGE-2 F1 | ROUGE-L F1 |
 | --- | ---: | ---: | ---: | ---: |
-| BGE-RAG＋Qwen3.5-9B | 2,218 | 41.17 | 10.19 | 16.54 |
+| 纯BGE | 2,218 | 41.17 | 10.19 | 16.54 |
+| BGE＋BM25＋RRF | 2,218 | 41.95 | 10.53 | 16.79 |
+| BM25＋BGE重排 | 2,218 | 42.45 | 10.78 | 16.98 |
 
-ROUGE 采用 Jieba 分词与 ROUGE-Chinese，逐题计算后取宏平均，按 0–100 展示，衡量生成文本与参考答案的一致性。1,907 题通过引用编号检查；该检查验证编号存在且有效。2 题在检索后没有达到门限的证据，直接返回提示，计入全部测试题。
+ROUGE 采用 Jieba 分词与 ROUGE-Chinese，逐题计算后取宏平均，按 0–100 展示，衡量生成文本与参考答案的一致性。BM25重排的引用编号检查通过数为2,016题，比纯BGE增加109题；ROUGE-L F1提高0.44个百分点。编号检查验证引用存在且编号有效。各条件均按完整2,218题汇总。
 
-![回答质量基线](docs/images/results/iteration-01-quality.png)
+![回答质量基线](docs/images/results/answer-quality.png)
 
 ## 环境与配置
 
@@ -24,7 +26,7 @@ ROUGE 采用 Jieba 分词与 ROUGE-Chinese，逐题计算后取宏平均，按 0
 | --- | --- |
 | 生成模型 | Qwen/Qwen3.5-9B |
 | 编码模型 | BAAI/bge-small-zh-v1.5，512 维 |
-| 检索 | 余弦相似度、按来源文档去重、Top-5、门限 0.57 |
+| 默认检索 | BM25前24篇候选＋BGE重排，按来源去重，Top-5，分数门限0 |
 | 分块 | 答案 384 tokens，重叠 64 tokens，标题最多 96 tokens |
 | 模型上下文容量 | 34,816 tokens |
 | QA 评测输入／输出预算 | 4,096／4,096 tokens |
@@ -45,6 +47,7 @@ INFER_PY="$(dirname "$PWD")/envs/cybersec-infer/bin/python"
 "$API_PY" -m scripts.download_assets
 "$API_PY" -m scripts.prepare_data --source data/raw/train.jsonl
 "$INFER_PY" -m scripts.build_dense_index
+"$API_PY" -m scripts.build_sparse_index
 ```
 
 数据来自 [cybersec-qa-dataset-zh](https://huggingface.co/datasets/uninhibited-scholar/cybersec-qa-dataset-zh)。原始 21,799 条记录经规范化问题去重保留 21,794 条，按问题哈希划分为训练 17,405、验证 2,171、测试 2,218 条。下载脚本核对原始文件 SHA256；知识库使用训练部分，验证与测试答案不进入索引。
@@ -65,7 +68,7 @@ cp .env.example .env
 "$API_PY" -m deploy.start_cloud
 ```
 
-启动器在回环地址启动模型（8000）、BGE 编码器（8001）和网页后端（8080）。模型完成预热、编码器和知识库就绪后，网页显示“可以提问”。已有端口监听不会被启动器覆盖；启动日志保存在 `reports/deployment/`。
+启动器按模式在回环地址启动模型（8000）、BGE 编码器（8001）、BGE 重排器（8002）和网页后端（8080）。默认BM25重排模式运行模型、重排器与后端；语义召回模式另启编码器。模型完成预热、编码器和知识库就绪后，网页显示“可以提问”。已有端口监听不会被启动器覆盖；启动日志保存在 `reports/deployment/`。
 
 在本地终端建立隧道，将端口、用户和地址替换为自己的 SSH 连接信息：
 
@@ -85,22 +88,51 @@ ssh -p <SSH端口> -L 8080:127.0.0.1:8080 <用户>@<服务器地址>
 "$API_PY" -m scripts.verify_iteration
 ```
 
-如需重新计算逐题 ROUGE，安装评测依赖并执行：
+离线复核覆盖三组共6,654条回答的输入指纹、逐题提示词和计分汇总，并从原始排名重新计算五种方法的Recall@5及MRR@10。
+
+检索主对照由模型辅助构建：从500个来源出发，482组专业／口语问题通过语义复核，形成964条查询。按两类问法50/50等权汇总：
+
+| 方案 | Recall@5 | MRR@10 |
+| --- | ---: | ---: |
+| 纯BGE | 40.25% | 0.3057 |
+| 纯BM25 | 75.52% | 0.6745 |
+| 混合检索 | 67.32% | 0.4856 |
+| 混合检索＋重排 | 78.73% | 0.6973 |
+| BM25＋重排 | 79.67% | 0.7018 |
+
+纯BM25在专业问法组的Recall@5最高；BM25重排在口语组和等权组最高。本阶段依据等权结果与独立QA对照选定默认方案。原始500题、改写疑难记录和语义复核记录共同保留。
+
+![检索方案比较](docs/images/results/retrieval-comparison.png)
+
+重新生成回答时，先启动模型和所需编码器／重排器。保留现有输出后，在一份新的运行目录中执行数据准备、索引构建与以下命令；四路并发由评测器控制。
 
 ```bash
-"$API_PY" -m pip install -r requirements-evaluation.txt
-"$API_PY" -m scripts.verify_iteration --rescore
-```
-
-重新生成回答时，先启动模型和编码器。保留现有输出后，在一份新的运行目录中执行数据准备、索引构建与以下命令；四路并发由评测器控制。
-
-```bash
-"$API_PY" -m scripts.prepare_evaluation
+"$API_PY" -m scripts.prepare_evaluation --mode bm25_rerank
 "$API_PY" -m scripts.model_identity
-"$API_PY" -m scripts.evaluate_answers --group 01-dense-base --mode dense --identity <上一步输出的identity>
+"$API_PY" -m scripts.evaluate_answers --group 02-bm25-rerank-base --mode bm25-rerank --identity <上一步输出的identity>
 ```
 
 评测器按题追加并保存进度，只允许在相同协议下断点续跑。网页的交互式采样参数与评测中的确定性参数分别设置，参考答案独立用于计分。
+
+QA评测提供三组：`01-dense-base/dense`、`02-hybrid-base/hybrid`、`02-bm25-rerank-base/bm25-rerank`。冻结程序的对应模式为 `dense`、`hybrid`、`bm25_rerank`；生成评测使用同一模型权重指纹。
+
+按固定检索题复测五种方法，可在服务就绪后执行：
+
+```bash
+"$API_PY" -m scripts.benchmark_retrieval
+```
+
+检索留存实验采用独立GPU重排服务（float32），网页重排默认使用CPU。重现该设备条件时，在GPU空闲、未运行生成模型的环境中启动：
+
+```bash
+"$INFER_PY" -m uvicorn app.embedding:app --host 127.0.0.1 --port 8001
+# 在另一个终端运行GPU重排服务
+"$INFER_PY" -m uvicorn deploy.serve_comparison_reranker:app --host 127.0.0.1 --port 8003
+# 编码器和重排器启动后执行检索评测，不生成回答
+RERANK_BASE_URL=http://127.0.0.1:8003 "$API_PY" -m scripts.benchmark_retrieval
+```
+
+评测题、参数及目标来源均固定；计时记录清空查询向量缓存，以训练题预热后逐条测量，结果保存在单独的新文件中。
 
 ## 目录与实现
 
@@ -121,4 +153,4 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-数据处理和运行过程由脚本复现，数据文件、索引与模型权重按需下载或生成。完整的方法、问题处理与截图说明见[迭代1报告](docs/迭代1_[作业01-NLP]_SZ2616095_黄智文_网络安全RAG问答系统.md)。
+数据处理和运行过程由脚本复现，数据文件、索引与模型权重按需下载或生成。完整的方法、问题处理与截图说明见[迭代2报告](docs/迭代2_[作业01-NLP]_SZ2616095_黄智文_网络安全RAG问答系统.md)。

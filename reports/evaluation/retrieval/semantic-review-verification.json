@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "candidate_pairs": 498,
+  "eligible_pairs": 482,
+  "queries": 964,
+  "same_source_ids_in_both_groups": true,
+  "no_retrieval_scores_given_to_reviewer": true,
+  "raw_questions_and_rankings_preserved": true,
+  "professional_sha256": "9a4e755ff66ea263b1582386ff57acab477de02b88e71b20c28a1599628b4f97",
+  "colloquial_sha256": "830cc490f28675496b4dc8a0e0bd1a08867e0e776c72f65d073e330455a4ee4f",
+  "pr_created": false
+}
